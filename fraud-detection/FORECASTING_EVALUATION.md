@@ -1,0 +1,5 @@
+# Synthetic one-hour interval experiment
+
+Using 184 eligible observations in the expanded November set, the prior-rate IQR band covered 25.5% with mean width 125.6 views. Median plus/minus three scaled MADs covered 61.4% with mean width 531.9. Last-value persistence has zero width and 0% coverage. Each method covered zero of eight viral fixtures. The IQR band is a central historical rate band, not a nominal prediction interval. The MAD band illustrates the coverage-width trade-off; neither was calibrated to a requested coverage level. Cold-start and incomplete series abstain. The methods require five earlier rates, complete compatible observations and an hourly origin. Counts and scenario breakdown depend on this synthetic generator.
+
+Reporting delays, corrections and sparse observations restrict the valid histories used in this experiment. The saved extended results include the category-specific viral count. Complete per-group interval calibration and independently generated real provider data are unavailable. The empirical bands remain uncalibrated and must not drive a payout or fraud decision.

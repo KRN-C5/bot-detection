@@ -1,0 +1,1 @@
+Dashboard uses archived wordmark and local Inter. Synthetic event consumer and replay client saved in integration/. Next verify event transactions, replay, HTTP authorization, browser and prior phases.

@@ -1,0 +1,1 @@
+Phase 5A continuation in progress. Verified backup ../backups/fraud-detection-20261201-161914-phase5a-continuation.zip. Startup requires explicit synthetic-development mode. SQLite append-only guards and initial HTTP input limits saved; verify regression and document production limitations.

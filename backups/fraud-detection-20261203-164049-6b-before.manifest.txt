@@ -1,0 +1,5 @@
+Archive: /Users/prathyusha/Documents/ChatGPT/bot dedection/backups/fraud-detection-20261203-164049-6b-before.zip
+SHA-256: cad485c0a2fdfd519684adc40308d63a820714934b457ff0ac6a4c7ff8fc3875
+Files: 395
+ZIP CRC: passed
+Excluded: secrets, credentials, databases, virtual environments, dependencies, symlinks

@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter/wght.css";
+@import "./styles/tokens.css";
+@import "./styles/app.css";
+@import "./styles/os.css";
+@import "./styles/browse.css";
+@import "./styles/campaign.css";
+@import "./styles/work.css";
+@import "./styles/video.css";
+
+/*
+ * Tailwind colour names resolve to semantic tokens (see styles/tokens.css).
+ * `inline` makes utilities read the variable where they are used, so a scoped
+ * theme (the landing page) can redefine a token for its own subtree.
+ *
+ * The paper / ink / gold names are legacy aliases kept so existing workspace
+ * markup keeps working. New code should use surface / text / accent.
+ */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-accent: var(--accent);
+  --color-accent-tint: var(--accent-tint);
+  --color-border: var(--border);
+
+  --color-paper: var(--surface);
+  --color-paper-2: var(--bg);
+  --color-paper-3: var(--surface-2);
+  --color-line-light: var(--border);
+  --color-line: var(--border);
+  --color-line-2: var(--border-strong);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text);
+  --color-ink-soft: var(--text-raised);
+  --color-muted: var(--text-muted);
+  --color-muted-2: var(--text-subtle);
+  --color-gold: var(--accent);
+  --color-gold-bright: var(--accent-hover);
+  --color-gold-deep: var(--accent-text);
+  --color-gold-pale: var(--accent-tint);
+  --color-success: var(--success-text);
+  --color-warning: var(--warning-text);
+  --color-danger: var(--danger-text);
+
+  --font-display: var(--font-ui);
+  --font-sans: var(--font-ui);
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-feature-settings: "cv11", "ss03";
+    caret-color: var(--accent);
+  }
+
+  ::selection {
+    background: var(--selection);
+    color: var(--selection-text);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  :is(a, button, select, input, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@font-face {
+  font-family: "Zesk Archivo";
+  src: url("/fonts/zesk-archivo.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Zesk Newsreader";
+  src: url("/fonts/zesk-newsreader-italic.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Motion follows the operating system. There is no in-app switch. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

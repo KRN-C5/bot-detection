@@ -1,0 +1,7 @@
+# Graph feasibility
+
+The archived CLIPX schema supports creator–submission, submission–campaign and content identifier relationships, plus reward and claim references within their owning systems. Access and populated history were not verified. Viewer accounts, viewer IPs, devices and private platform edges are unavailable. Any future extraction needs tenant authorization, defined retention and explicit ownership of claims and finance data.
+
+A standard-library bounded synthetic graph summary groups claim records by tenant and content ID, counts unique claims, creators and campaigns, and counts submission pairs within a time window. evaluation_results.json records a two-creator, two-claim, one-campaign shared-content case with one close-time pair. A third record from another tenant is excluded. This covers shared submissions, related claims, repeated content and timing patterns. A shared campaign launch, agency arrangement, licensed content or idempotent retry can produce similar relations. No common ownership, coordination or fraud is inferred. The implementation is quadratic in records per content, assumes validated inputs and is unsuitable for unbounded production graphs.
+
+SQL relationships and bounded offline summaries suffice for this feasibility experiment. NetworkX and a dedicated graph database add dependencies and operations without observed need. Real graph detection is deferred until authorized relationships, entity definitions and independently reviewed outcomes exist.

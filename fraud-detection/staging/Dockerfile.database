@@ -1,0 +1,2 @@
+FROM postgres:16-bookworm@sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37
+RUN apt-get update && apt-get -y --only-upgrade install libpam-modules libpam-modules-bin libpam-runtime libpam0g zlib1g libzstd1 zstd && rm -rf /var/lib/apt/lists/*

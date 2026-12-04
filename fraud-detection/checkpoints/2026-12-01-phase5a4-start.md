@@ -1,0 +1,1 @@
+Phase 5A.4 in progress. Pre-change backup ../backups/fraud-detection-20261201-163844-phase5a4-before.zip verified. Process-local rate limiter and tenant-scoped operational counters saved. Test and retention work pending.

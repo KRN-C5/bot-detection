@@ -1,0 +1,236 @@
+{
+  "synthetic_only": true,
+  "cases": {
+    "normal_dev": {
+      "group": "development",
+      "expected_anomaly": false,
+      "behavioral_findings": [],
+      "outcome": "no_discrepancy_identified_in_available_evidence",
+      "referral": false,
+      "correlation": {
+        "active_groups": 0,
+        "active_findings": 0,
+        "note": "Shared observation references indicate correlation; different references do not prove independence."
+      }
+    },
+    "spike_dev": {
+      "group": "development",
+      "expected_anomaly": true,
+      "behavioral_findings": [
+        "velocity_mad"
+      ],
+      "outcome": "behavioral_anomaly_inconclusive",
+      "referral": false,
+      "correlation": {
+        "active_groups": 1,
+        "active_findings": 1,
+        "note": "Shared observation references indicate correlation; different references do not prove independence."
+      }
+    },
+    "claim_dev": {
+      "group": "development",
+      "expected_anomaly": true,
+      "behavioral_findings": [],
+      "outcome": "reconciliation_discrepancy_requiring_review",
+      "referral": true,
+      "correlation": {
+        "active_groups": 1,
+        "active_findings": 1,
+        "note": "Shared observation references indicate correlation; different references do not prove independence."
+      }
+    },
+    "normal_eval": {
+      "group": "evaluation",
+      "expected_anomaly": false,
+      "behavioral_findings": [],
+      "outcome": "no_discrepancy_identified_in_available_evidence",
+      "referral": false,
+      "correlation": {
+        "active_groups": 0,
+        "active_findings": 0,
+        "note": "Shared observation references indicate correlation; different references do not prove independence."
+      }
+    },
+    "viral_eval": {
+      "group": "evaluation",
+      "expected_anomaly": false,
+      "behavioral_findings": [
+        "velocity_mad",
+        "comments_ratio_mad"
+      ],
+      "outcome": "behavioral_anomaly_inconclusive",
+      "referral": false,
+      "correlation": {
+        "active_groups": 1,
+        "active_findings": 2,
+        "note": "Shared observation references indicate correlation; different references do not prove independence."
+      }
+    },
+    "promotion_eval": {
+      "group": "evaluation",
+      "expected_anomaly": false,
+      "behavioral_findings": [
+        "velocity_mad",
+        "comments_ratio_mad"
+      ],
+      "outcome": "behavioral_anomaly_inconclusive",
+      "referral": false,
+      "correlation": {
+        "active_groups": 1,
+        "active_findings": 2,
+        "note": "Shared observation references indicate correlation; different references do not prove independence."
+      }
+    },
+    "new_eval": {
+      "group": "evaluation",
+      "expected_anomaly": false,
+      "behavioral_findings": [],
+      "outcome": "insufficient_evidence",
+      "referral": false,
+      "correlation": {
+        "active_groups": 0,
+        "active_findings": 0,
+        "note": "Shared observation references indicate correlation; different references do not prove independence."
+      }
+    },
+    "spike_eval": {
+      "group": "evaluation",
+      "expected_anomaly": true,
+      "behavioral_findings": [
+        "velocity_mad"
+      ],
+      "outcome": "behavioral_anomaly_inconclusive",
+      "referral": false,
+      "correlation": {
+        "active_groups": 1,
+        "active_findings": 1,
+        "note": "Shared observation references indicate correlation; different references do not prove independence."
+      }
+    },
+    "regular_eval": {
+      "group": "evaluation",
+      "expected_anomaly": true,
+      "behavioral_findings": [
+        "rate_regularity"
+      ],
+      "outcome": "behavioral_anomaly_inconclusive",
+      "referral": false,
+      "correlation": {
+        "active_groups": 1,
+        "active_findings": 1,
+        "note": "Shared observation references indicate correlation; different references do not prove independence."
+      }
+    },
+    "claim_eval": {
+      "group": "evaluation",
+      "expected_anomaly": true,
+      "behavioral_findings": [],
+      "outcome": "reconciliation_discrepancy_requiring_review",
+      "referral": true,
+      "correlation": {
+        "active_groups": 1,
+        "active_findings": 1,
+        "note": "Shared observation references indicate correlation; different references do not prove independence."
+      }
+    },
+    "combined_eval": {
+      "group": "evaluation",
+      "expected_anomaly": true,
+      "behavioral_findings": [
+        "velocity_mad"
+      ],
+      "outcome": "multiple_distinct_findings_requiring_investigation",
+      "referral": true,
+      "correlation": {
+        "active_groups": 2,
+        "active_findings": 2,
+        "note": "Shared observation references indicate correlation; different references do not prove independence."
+      }
+    }
+  },
+  "extra_assessments": {
+    "duplicate": {
+      "outcome": "no_discrepancy_identified_in_available_evidence",
+      "investigation_referral": false,
+      "supporting_evidence_ids": [],
+      "missing_evidence": [],
+      "benign_explanations": [],
+      "correlation": {
+        "active_groups": 0,
+        "active_findings": 0,
+        "note": "Shared observation references indicate correlation; different references do not prove independence."
+      },
+      "conflicting_evidence": false,
+      "stale_provider": false,
+      "recommended_steps": [
+        "Verify source, period and provider revision",
+        "Review context and obtain independent evidence"
+      ],
+      "limitation": "Research assessment, not a fraud verdict or payout decision."
+    },
+    "conflict": {
+      "outcome": "data_quality_issue",
+      "investigation_referral": false,
+      "supporting_evidence_ids": [],
+      "missing_evidence": [
+        "missing_provider"
+      ],
+      "benign_explanations": [],
+      "correlation": {
+        "active_groups": 0,
+        "active_findings": 0,
+        "note": "Shared observation references indicate correlation; different references do not prove independence."
+      },
+      "conflicting_evidence": true,
+      "stale_provider": false,
+      "recommended_steps": [
+        "Verify source, period and provider revision",
+        "Review context and obtain independent evidence"
+      ],
+      "limitation": "Research assessment, not a fraud verdict or payout decision."
+    },
+    "missing": {
+      "outcome": "insufficient_evidence",
+      "investigation_referral": false,
+      "supporting_evidence_ids": [],
+      "missing_evidence": [
+        "comments_ratio_mad",
+        "likes_ratio_mad",
+        "missing_provider",
+        "rate_regularity",
+        "velocity_mad"
+      ],
+      "benign_explanations": [],
+      "correlation": {
+        "active_groups": 0,
+        "active_findings": 0,
+        "note": "Shared observation references indicate correlation; different references do not prove independence."
+      },
+      "conflicting_evidence": false,
+      "stale_provider": false,
+      "recommended_steps": [
+        "Verify source, period and provider revision",
+        "Review context and obtain independent evidence"
+      ],
+      "limitation": "Research assessment, not a fraud verdict or payout decision."
+    }
+  },
+  "source_duplicates_removed": 1,
+  "elapsed_seconds": 0.004804041000000002,
+  "assessment_count": 15,
+  "process_peak_rss_bytes_macos": 16252928,
+  "development_summary": {
+    "anomaly_cases": 2,
+    "anomaly_with_behavioral_or_referral": 2,
+    "benign_cases": 1,
+    "benign_behavioral_observation": 0,
+    "benign_investigation_referral": 0
+  },
+  "evaluation_summary": {
+    "anomaly_cases": 4,
+    "anomaly_with_behavioral_or_referral": 4,
+    "benign_cases": 4,
+    "benign_behavioral_observation": 2,
+    "benign_investigation_referral": 0
+  }
+}

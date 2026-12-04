@@ -1,0 +1,22 @@
+{
+  "name": "@clipx/auth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@clipx/config": "workspace:*",
+    "@clipx/contracts": "workspace:*",
+    "@clipx/database": "workspace:*",
+    "@clipx/utilities": "workspace:*",
+    "@node-rs/argon2": "2.2.2",
+    "jose": "6.2.18"
+  }
+}

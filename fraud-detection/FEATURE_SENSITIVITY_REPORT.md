@@ -1,0 +1,9 @@
+# Feature sensitivity
+
+Validation ablations retrain logistic regression after removing each available feature. At threshold 0.5, the full model has recall 67.2% and FPR 21.9% among non-abstaining labeled records. Removing claim difference yields 57.8% recall and 17.2% FPR. Removing likes/views yields 87.5% recall and 39.1% FPR. These effects are conditional on correlated features and the synthetic generator, not causal feature contributions. Results for all ten fields are in phase5c2/results.json.
+
+The extended perturbation experiment measures changes to raw family-policy flags across 248 records, not model sensitivity. Missing snapshots changed 11.3% of raw flags and produced 100% snapshot-quality abstention. Noise changed 9.7% and produced 56.0% abstention. Delayed period evidence changed 6.0%; sparse snapshots changed 11.3%; marked corrections yielded 100% abstention; tenfold scaling changed no flags; changed intervals changed no flags. Model-specific sensitivity and a separate content-age/platform-definition experiment remain unmeasured. Prior creator history is not supplied by this harness, so its ablation is not supported.
+
+## Grouped model-specific checks
+
+The grouped validation set includes one-feature-at-a-time logistic refits in phase5c2/targeted_results.json. On the 47-record grouped evaluation set, two-percent multiplicative count noise changed raw flags for logistic 21%, forest 26%, boosting 19%, Isolation Forest 26%, and LOF 0%. The corresponding proportions under missing snapshots were 23%, 30%, 23%, 6%, and 0%. Other tests cover provider delays, sparse snapshots, marked corrections, tenfold scales and changed intervals. These are synthetic perturbations, not confidence intervals. Zero LOF changes can reflect low sensitivity. Noise can itself produce counter decreases, triggering a quality abstention.

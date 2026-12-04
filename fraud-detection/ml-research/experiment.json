@@ -1,0 +1,1 @@
+{"seed": 42, "test_fraction": 0.2, "validation_fraction_of_remaining": 0.25, "features": ["TOTAL_TOPICS", "UNIQUE_TOPICS", "PAGE_SIMILARITY", "PAGE_VARIANCE", "BOOLEAN_PAGE_VARIANCE"], "label": "ROBOT"}

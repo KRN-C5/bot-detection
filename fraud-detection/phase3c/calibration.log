@@ -1,0 +1,110 @@
+{
+  "development": [
+    {
+      "policy": {
+        "version": "synthetic_policy_a",
+        "threshold": 0.5
+      },
+      "counts": {
+        "reviewed_positive": 2,
+        "reviewed_negative": 1,
+        "referred": 2,
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "deferred": 1,
+        "sampled_nonreferred": 1,
+        "covered": 3,
+        "unresolved": 0
+      },
+      "precision_reviewed": 0.5,
+      "recall_reviewed_sample": 0.5,
+      "false_positive_reviewed": 1,
+      "missed_in_sample": 1,
+      "referral_rate": 0.6666666666666666,
+      "review_workload": 2,
+      "evidence_coverage": 1.0,
+      "note": "Selected reviewed sample, not population precision or recall. Synthetic scores are test inputs only."
+    },
+    {
+      "policy": {
+        "version": "synthetic_policy_b",
+        "threshold": 0.7
+      },
+      "counts": {
+        "reviewed_positive": 2,
+        "reviewed_negative": 0,
+        "referred": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "deferred": 2,
+        "sampled_nonreferred": 1,
+        "covered": 3,
+        "unresolved": 1
+      },
+      "precision_reviewed": 1.0,
+      "recall_reviewed_sample": 0.5,
+      "false_positive_reviewed": 0,
+      "missed_in_sample": 1,
+      "referral_rate": 0.3333333333333333,
+      "review_workload": 1,
+      "evidence_coverage": 1.0,
+      "note": "Selected reviewed sample, not population precision or recall. Synthetic scores are test inputs only."
+    }
+  ],
+  "evaluation": [
+    {
+      "policy": {
+        "version": "synthetic_policy_a",
+        "threshold": 0.5
+      },
+      "counts": {
+        "reviewed_positive": 2,
+        "reviewed_negative": 1,
+        "referred": 3,
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "deferred": 2,
+        "sampled_nonreferred": 1,
+        "covered": 4,
+        "unresolved": 2
+      },
+      "precision_reviewed": 0.5,
+      "recall_reviewed_sample": 0.5,
+      "false_positive_reviewed": 1,
+      "missed_in_sample": 1,
+      "referral_rate": 0.6,
+      "review_workload": 3,
+      "evidence_coverage": 0.8,
+      "note": "Selected reviewed sample, not population precision or recall. Synthetic scores are test inputs only."
+    },
+    {
+      "policy": {
+        "version": "synthetic_policy_b",
+        "threshold": 0.7
+      },
+      "counts": {
+        "reviewed_positive": 2,
+        "reviewed_negative": 0,
+        "referred": 2,
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "deferred": 3,
+        "sampled_nonreferred": 1,
+        "covered": 4,
+        "unresolved": 3
+      },
+      "precision_reviewed": 1.0,
+      "recall_reviewed_sample": 0.5,
+      "false_positive_reviewed": 0,
+      "missed_in_sample": 1,
+      "referral_rate": 0.4,
+      "review_workload": 2,
+      "evidence_coverage": 0.8,
+      "note": "Selected reviewed sample, not population precision or recall. Synthetic scores are test inputs only."
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+PostgreSQL compatibility adapter and migration 002 saved. Local application started with restricted role and PostgreSQL selected, synthetic replay and reviewer HTTP actions succeeded. Retention hold/dry run succeeded. Docker PostgreSQL application profile and full regression/contract testing pending.

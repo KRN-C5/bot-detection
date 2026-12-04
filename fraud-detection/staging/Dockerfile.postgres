@@ -1,0 +1,12 @@
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+RUN apt-get update && apt-get -y --only-upgrade install libpam-modules libpam-modules-bin libpam-runtime libpam0g zlib1g libzstd1 && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY postgres/requirements.txt /tmp/postgres-requirements.txt
+RUN pip install --no-cache-dir -r /tmp/postgres-requirements.txt && python -m pip uninstall -y pip && useradd --system --uid 10001 zesk
+COPY . /app
+RUN mkdir -p /app/dashboard/data && chown zesk /app/dashboard/data
+USER 10001
+ENV ZESK_MODE=secure-local ZESK_BIND_ADDRESS=0.0.0.0 DASHBOARD_PORT=4400
+EXPOSE 4400
+HEALTHCHECK --interval=30s --timeout=3s --retries=3 CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4400/ready', timeout=2).read(1)"
+CMD ["python", "integration/shadow.py"]

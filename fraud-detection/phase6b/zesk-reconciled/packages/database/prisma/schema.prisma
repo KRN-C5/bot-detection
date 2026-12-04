@@ -1,0 +1,1491 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  DELETED
+}
+
+enum OrganizationType {
+  BRAND
+  AGENCY
+  PLATFORM
+}
+
+enum CampaignStatus {
+  DRAFT
+  PENDING_REVIEW
+  APPROVED
+  FUNDING_REQUIRED
+  SCHEDULED
+  ACTIVE
+  PAUSED
+  SUBMISSIONS_CLOSED
+  SETTLING
+  COMPLETED
+  ARCHIVED
+  REJECTED
+  CANCELLED
+  SUSPENDED
+}
+
+enum RewardModel {
+  CPM
+  FIXED_POST
+  RETAINER
+  POOL
+}
+
+enum Visibility {
+  PUBLIC
+  APPLICATION
+  PRIVATE
+}
+
+enum ContentType {
+  CLIPPING
+  UGC
+  LOGO_PLACEMENT
+  SOUND_PROMOTION
+  SLIDESHOW
+  SPONSORED_ORIGINAL
+  CUSTOM
+}
+
+enum SocialPlatform {
+  YOUTUBE
+  INSTAGRAM
+  TIKTOK
+  X
+  FACEBOOK
+}
+
+enum ReviewStatus {
+  SUBMITTED
+  VERIFYING
+  VERIFICATION_REQUIRED
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+  WITHDRAWN
+  INVALIDATED
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  FAILED
+  UNAVAILABLE
+}
+
+enum VerificationSource {
+  API
+  MANUAL
+  SYSTEM
+}
+
+enum ReviewDecision {
+  APPROVE
+  REJECT
+  REQUEST_CLARIFICATION
+}
+
+enum DraftStatus {
+  PENDING
+  NEEDS_CHANGES
+  APPROVED
+  POSTED
+  REJECTED
+}
+
+enum DraftReviewDecision {
+  APPROVE
+  REQUEST_CHANGES
+  REJECT
+}
+
+enum ApplicationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  WITHDRAWN
+  EXPIRED
+}
+
+enum PaymentStatus {
+  CREATED
+  PENDING
+  AUTHORIZED
+  CAPTURED
+  FAILED
+  CANCELLED
+  PARTIALLY_REFUNDED
+  REFUNDED
+  DISPUTED
+}
+
+enum QuoteStatus {
+  OPEN
+  ACCEPTED
+  EXPIRED
+}
+
+enum WithdrawalStatus {
+  REQUESTED
+  UNDER_REVIEW
+  PROCESSING
+  SUCCEEDED
+  FAILED
+  REVERSED
+  CANCELLED
+}
+
+enum PayoutAccountStatus {
+  PENDING
+  VERIFIED
+  FAILED
+}
+
+enum PayoutRoundStatus {
+  OPEN
+  CALCULATING
+  CALCULATED
+  POSTED
+  CLOSED
+  FAILED
+}
+
+enum EarningStatus {
+  NOT_ELIGIBLE
+  TRACKING
+  ACCRUED
+  PENDING_SETTLEMENT
+  ON_HOLD
+  AVAILABLE
+  REVERSED
+}
+
+enum LedgerClass {
+  ASSET
+  LIABILITY
+  REVENUE
+  EXPENSE
+  EQUITY
+}
+
+enum EntryDirection {
+  DEBIT
+  CREDIT
+}
+
+enum LedgerTxnKind {
+  FUNDING
+  RESERVATION
+  ALLOCATION
+  FEE_RECOGNITION
+  SETTLEMENT
+  HOLD
+  HOLD_RELEASE
+  WITHDRAWAL_RESERVATION
+  PAYOUT_SUCCESS
+  PAYOUT_FAILURE
+  REFUND
+  CORRECTION
+  ADJUSTMENT
+}
+
+enum FraudCaseStatus {
+  OPEN
+  INVESTIGATING
+  HOLD_PLACED
+  RESOLVED_CLEAR
+  RESOLVED_CONFIRMED
+  APPEALED
+}
+
+enum RiskBand {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum HoldStatus {
+  ACTIVE
+  RELEASED
+  CONVERTED_TO_REVERSAL
+}
+
+enum NotificationType {
+  CAMPAIGN_APPROVED
+  CAMPAIGN_FUNDED
+  SUBMISSION_RECEIVED
+  SUBMISSION_APPROVED
+  SUBMISSION_REJECTED
+  EARNINGS_AVAILABLE
+  WITHDRAWAL_UPDATE
+  SYSTEM
+}
+
+model User {
+  id                 String              @id
+  email              String              @unique
+  emailVerifiedAt    DateTime?           @db.Timestamptz(6)
+  passwordHash       String?
+  /// When the account holder accepted the terms in force at sign-up. Null for accounts created before this was recorded.
+  termsAcceptedAt    DateTime?           @db.Timestamptz(6)
+  status             UserStatus          @default(ACTIVE)
+  defaultWorkspaceId String?
+  /// The platform owner. Cannot be suspended, demoted or removed through the console.
+  isPlatformOwner    Boolean             @default(false)
+  createdAt          DateTime            @default(now()) @db.Timestamptz(6)
+  updatedAt          DateTime            @updatedAt @db.Timestamptz(6)
+  version            Int                 @default(0)
+
+  profile        UserProfile?
+  creatorProfile CreatorProfile?
+  sessions       AuthSession[]
+  identities     AuthIdentity[]
+  memberships    OrganizationMember[]
+  userRoles      UserRole[]
+  socialAccounts SocialAccount[]
+  campaignMembers CampaignMember[]
+  applications   CampaignApplication[]
+  submissions    Submission[]
+  contentDrafts  ContentDraft[]
+  bookmarks      Bookmark[]
+  notifications  Notification[]
+  earnings       Earning[]
+  payoutAccounts PayoutAccount[]
+  withdrawals    Withdrawal[]
+  auditLogs      AuditLog[]
+  payoutHolds    PayoutHold[]
+
+  @@map("users")
+}
+
+/// An external sign-in identity (Google). The provider's stable subject is the identity; email is informational.
+/// Holds no provider tokens: sign-in keeps none.
+model AuthIdentity {
+  id            String   @id
+  userId        String
+  provider      String
+  subject       String
+  email         String
+  emailVerified Boolean  @default(false)
+  displayName   String?
+  avatarUrl     String?
+  createdAt     DateTime @default(now()) @db.Timestamptz(6)
+  lastLoginAt   DateTime? @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, subject])
+  @@unique([userId, provider])
+  @@map("auth_identities")
+}
+
+/// A single-use sign-in challenge. The nonce travels inside the provider's signed token; only its hash is stored.
+model AuthChallenge {
+  id          String    @id
+  nonceHash   String    @unique
+  /// Hash of an httpOnly cookie set in the browser that asked for the challenge.
+  bindingHash String
+  purpose     String
+  userId      String?
+  expiresAt   DateTime  @db.Timestamptz(6)
+  consumedAt  DateTime? @db.Timestamptz(6)
+  createdAt   DateTime  @default(now()) @db.Timestamptz(6)
+
+  @@index([expiresAt])
+  @@map("auth_challenges")
+}
+
+model UserProfile {
+  userId      String   @id
+  displayName String
+  avatarUrl   String?
+  countryCode String?  @db.Char(2)
+  locale      String   @default("en-IN")
+  timezone    String   @default("Asia/Kolkata")
+  createdAt   DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_profiles")
+}
+
+model CreatorProfile {
+  userId            String   @id
+  username          String   @unique
+  bio               String?
+  niche             String[]
+  languages         String[]
+  experienceLevel   String?
+  leaderboardOptIn  Boolean  @default(false)
+  createdAt         DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt         DateTime @updatedAt @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("creator_profiles")
+}
+
+model AuthSession {
+  id           String   @id
+  userId       String
+  familyId     String
+  userAgent    String?
+  ipHash       String?
+  createdAt    DateTime @default(now()) @db.Timestamptz(6)
+  lastUsedAt   DateTime @default(now()) @db.Timestamptz(6)
+  revokedAt    DateTime? @db.Timestamptz(6)
+  revokedReason String?
+
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  refreshTokens RefreshToken[]
+
+  @@index([userId, revokedAt])
+  @@map("auth_sessions")
+}
+
+model RefreshToken {
+  id         String   @id
+  sessionId  String
+  tokenHash  String   @unique
+  expiresAt  DateTime @db.Timestamptz(6)
+  usedAt     DateTime? @db.Timestamptz(6)
+  replacedBy String?
+  createdAt  DateTime @default(now()) @db.Timestamptz(6)
+
+  session AuthSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@map("refresh_tokens")
+}
+
+model Role {
+  id          String   @id
+  key         String   @unique
+  name        String
+  description String?
+  /// Built-in roles are defined in code and cannot be edited or deleted.
+  isSystem    Boolean  @default(true)
+  /// Platform roles grant access to the admin console.
+  isPlatform  Boolean  @default(false)
+  createdBy   String?
+  createdAt   DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  permissions RolePermission[]
+  userRoles   UserRole[]
+  invitations TeamInvitation[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String @id
+  key         String @unique
+  description String?
+
+  roles RolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model UserRole {
+  id             String  @id @default(cuid())
+  userId         String
+  roleId         String
+  organizationId String?
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role         Role          @relation(fields: [roleId], references: [id])
+  organization Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roleId, organizationId])
+  @@index([organizationId])
+  @@map("user_roles")
+}
+
+model Organization {
+  id          String           @id
+  type        OrganizationType
+  name        String
+  slug        String           @unique
+  countryCode String           @default("IN") @db.Char(2)
+  status      String           @default("ACTIVE")
+  createdAt   DateTime         @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime         @updatedAt @db.Timestamptz(6)
+  version     Int              @default(0)
+
+  members         OrganizationMember[]
+  brands          OrganizationBrand[]
+  userRoles       UserRole[]
+  campaigns       Campaign[]
+  paymentOrders   PaymentOrder[]
+  agencyClients   AgencyClient[] @relation("AgencyOrganization")
+  clientAgencies  AgencyClient[] @relation("ClientOrganization")
+
+  @@map("organizations")
+}
+
+model OrganizationMember {
+  id             String   @id
+  organizationId String
+  userId         String
+  roleKey        String
+  status         String   @default("ACTIVE")
+  createdAt      DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime @updatedAt @db.Timestamptz(6)
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId])
+  @@index([userId])
+  @@map("organization_members")
+}
+
+model OrganizationBrand {
+  id             String    @id
+  organizationId String
+  name           String
+  slug           String    @unique
+  logoUrl        String?
+  website        String?
+  verifiedAt     DateTime? @db.Timestamptz(6)
+  createdAt      DateTime  @default(now()) @db.Timestamptz(6)
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  campaigns    Campaign[]
+
+  @@index([organizationId])
+  @@map("organization_brands")
+}
+
+model AgencyClient {
+  agencyOrganizationId String
+  clientOrganizationId String
+  status               String @default("ACTIVE")
+  createdAt            DateTime @default(now()) @db.Timestamptz(6)
+
+  agencyOrganization Organization @relation("AgencyOrganization", fields: [agencyOrganizationId], references: [id], onDelete: Cascade)
+  clientOrganization Organization @relation("ClientOrganization", fields: [clientOrganizationId], references: [id], onDelete: Cascade)
+
+  @@id([agencyOrganizationId, clientOrganizationId])
+  @@map("agency_clients")
+}
+
+model SocialAccount {
+  id                  String         @id
+  userId              String
+  platform            SocialPlatform
+  externalAccountId   String
+  handle              String
+  displayName         String?
+  avatarUrl           String?
+  subscriberCount     BigInt?
+  videoCount          Int?
+  uploadsPlaylistId   String?
+  status              String         @default("CONNECTED")
+  ownershipVerifiedAt DateTime?      @db.Timestamptz(6)
+  lastSyncedAt        DateTime?      @db.Timestamptz(6)
+  /// When the worker last stored YouTube Analytics reports for this channel.
+  analyticsSyncedAt   DateTime?      @db.Timestamptz(6)
+  /// OK | QUOTA | UNAVAILABLE | FORBIDDEN | RECONNECT, the outcome of the last analytics sync.
+  analyticsStatus     String?
+  createdAt           DateTime       @default(now()) @db.Timestamptz(6)
+
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  credentials      SocialCredential?
+  submissions      Submission[]
+  analyticsReports YouTubeAnalyticsReport[]
+  analyticsJobs    AnalyticsSyncJob[]
+
+  @@unique([platform, externalAccountId])
+  @@unique([userId, platform, externalAccountId])
+  @@map("social_accounts")
+}
+
+model SocialCredential {
+  socialAccountId String @id
+  accessTokenEnc  Bytes
+  refreshTokenEnc Bytes?
+  scopes          String[]
+  expiresAt       DateTime? @db.Timestamptz(6)
+  keyVersion      Int      @default(1)
+
+  socialAccount SocialAccount @relation(fields: [socialAccountId], references: [id], onDelete: Cascade)
+
+  @@map("social_credentials")
+}
+
+/// What the YouTube Analytics API returned for a channel (videoId "") or one of its videos.
+/// Authorized data: display only, never read by verification, earnings or settlement, and
+/// deleted when the channel is disconnected or the grant is withdrawn.
+model YouTubeAnalyticsReport {
+  id              String   @id
+  socialAccountId String
+  videoId         String   @default("")
+  startDate       DateTime @db.Date
+  endDate         DateTime @db.Date
+  metrics         String[]
+  totals          Json?
+  daily           Json
+  fetchedAt       DateTime @db.Timestamptz(6)
+
+  socialAccount SocialAccount @relation(fields: [socialAccountId], references: [id], onDelete: Cascade)
+
+  @@unique([socialAccountId, videoId])
+  @@index([fetchedAt])
+  @@map("youtube_analytics_reports")
+}
+
+/// One analytics sync of a connected channel. One open job per channel (partial unique index).
+model AnalyticsSyncJob {
+  id              String    @id
+  socialAccountId String
+  /// SCHEDULED | MANUAL | AUTHORIZED
+  trigger         String
+  /// QUEUED | RUNNING | DONE | FAILED | SKIPPED
+  status          String    @default("QUEUED")
+  attempts        Int       @default(0)
+  runAfter        DateTime  @default(now()) @db.Timestamptz(6)
+  startedAt       DateTime? @db.Timestamptz(6)
+  finishedAt      DateTime? @db.Timestamptz(6)
+  result          Json?
+  error           String?
+  createdAt       DateTime  @default(now()) @db.Timestamptz(6)
+
+  socialAccount SocialAccount @relation(fields: [socialAccountId], references: [id], onDelete: Cascade)
+
+  @@index([status, runAfter])
+  @@index([socialAccountId, createdAt])
+  @@map("analytics_sync_jobs")
+}
+
+model OAuthState {
+  id           String         @id
+  userId       String
+  platform     SocialPlatform
+  codeVerifier String?
+  bindingHash  String?
+  /// CONNECT | ANALYTICS
+  purpose      String         @default("CONNECT")
+  /// For ANALYTICS: the connected channel the extra permission is for.
+  socialAccountId String?
+  redirectUri  String
+  expiresAt    DateTime       @db.Timestamptz(6)
+  consumedAt   DateTime?      @db.Timestamptz(6)
+  createdAt    DateTime       @default(now()) @db.Timestamptz(6)
+
+  @@index([expiresAt])
+  @@map("oauth_states")
+}
+
+model Campaign {
+  id                  String         @id
+  organizationId      String
+  brandId             String
+  title               String
+  slug                String         @unique
+  description         String
+  contentType         ContentType
+  rewardModel         RewardModel
+  visibility          Visibility
+  status              CampaignStatus @default(DRAFT)
+  currency            String         @default("INR") @db.Char(3)
+  activeRuleVersionId String?
+  rewardBudgetMinor   BigInt
+  reservedMinor       BigInt         @default(0)
+  allocatedMinor      BigInt         @default(0)
+  startsAt            DateTime?      @db.Timestamptz(6)
+  endsAt              DateTime?      @db.Timestamptz(6)
+  approvedAt          DateTime?      @db.Timestamptz(6)
+  publishedAt         DateTime?      @db.Timestamptz(6)
+  isDemo              Boolean        @default(false)
+  specialties         String[]       @default([])
+  contentRequirements String[]       @default([])
+  requiresDraftReview Boolean        @default(false)
+  /// Editorial vertical used for Discover sections and cover art (Fashion, Gaming, ...).
+  category            String?
+  coverImageUrl       String?
+  /// Set by an admin to feature the campaign on Discover. Lower rank shows first.
+  featuredAt          DateTime?      @db.Timestamptz(6)
+  featuredRank        Int?
+  createdAt           DateTime       @default(now()) @db.Timestamptz(6)
+  updatedAt           DateTime       @updatedAt @db.Timestamptz(6)
+  version             Int            @default(0)
+
+  organization      Organization         @relation(fields: [organizationId], references: [id])
+  brand             OrganizationBrand    @relation(fields: [brandId], references: [id])
+  activeRuleVersion CampaignRuleVersion? @relation("ActiveRuleVersion", fields: [activeRuleVersionId], references: [id])
+  ruleVersions      CampaignRuleVersion[] @relation("CampaignRuleVersions")
+  members           CampaignMember[]
+  applications      CampaignApplication[]
+  submissions       Submission[]
+  budgetEvents      CampaignBudgetEvent[]
+  paymentOrders     PaymentOrder[]
+  payoutRounds      PayoutRound[]
+  assets            CampaignAsset[]
+  bookmarks         Bookmark[]
+  fraudCases        FraudCase[]
+  drafts            ContentDraft[]
+  trending          CampaignTrendingSnapshot[]
+
+  @@index([status, startsAt])
+  @@index([category])
+  @@index([featuredAt])
+  @@index([visibility, status])
+  @@index([organizationId])
+  @@map("campaigns")
+}
+
+model CampaignRuleVersion {
+  id            String   @id
+  campaignId    String
+  versionNumber Int
+  rules         Json
+  platforms     SocialPlatform[]
+  frozenAt      DateTime @default(now()) @db.Timestamptz(6)
+  createdBy     String
+  createdAt     DateTime @default(now()) @db.Timestamptz(6)
+
+  campaign           Campaign  @relation("CampaignRuleVersions", fields: [campaignId], references: [id], onDelete: Cascade)
+  activeForCampaigns Campaign[] @relation("ActiveRuleVersion")
+  members            CampaignMember[]
+  submissions        Submission[]
+
+  @@unique([campaignId, versionNumber])
+  @@map("campaign_rule_versions")
+}
+
+model CampaignMember {
+  id            String   @id
+  campaignId    String
+  creatorId     String
+  status        String   @default("ACTIVE")
+  ruleVersionId String
+  joinedAt      DateTime @default(now()) @db.Timestamptz(6)
+  createdAt     DateTime @default(now()) @db.Timestamptz(6)
+
+  campaign    Campaign           @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  creator     User               @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  ruleVersion CampaignRuleVersion @relation(fields: [ruleVersionId], references: [id])
+
+  @@unique([campaignId, creatorId])
+  @@index([creatorId, status])
+  @@map("campaign_members")
+}
+
+model CampaignApplication {
+  id            String            @id
+  campaignId    String
+  creatorId     String
+  message       String?
+  portfolioUrl  String?
+  status        ApplicationStatus @default(PENDING)
+  decidedBy     String?
+  decidedAt     DateTime?         @db.Timestamptz(6)
+  createdAt     DateTime          @default(now()) @db.Timestamptz(6)
+  updatedAt     DateTime          @updatedAt @db.Timestamptz(6)
+
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  creator  User     @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, creatorId])
+  @@index([campaignId, status])
+  @@map("campaign_applications")
+}
+
+model CampaignBudgetEvent {
+  id            String   @id
+  campaignId    String
+  kind          String
+  amountMinor   BigInt
+  referenceType String
+  referenceId   String
+  createdAt     DateTime @default(now()) @db.Timestamptz(6)
+
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@index([campaignId, createdAt])
+  @@map("campaign_budget_events")
+}
+
+/// A reference resource a brand attaches to a campaign: drive folders, briefs, guidelines, logos.
+model CampaignAsset {
+  id          String   @id
+  campaignId  String
+  /// DRIVE | NOTION | DROPBOX | BRAND_ASSETS | VIDEO | GUIDELINES | BRIEF | LOGO | LINK
+  kind        String
+  url         String
+  label       String?
+  description String?
+  /// Members only: hidden from visitors until they join.
+  membersOnly Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdBy   String?
+  createdAt   DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@index([campaignId, sortOrder])
+  @@map("campaign_assets")
+}
+
+/// One ranked row of a weekly trending computation. Each run writes a batch; readers take the newest batch.
+model CampaignTrendingSnapshot {
+  id          String   @id
+  batchId     String
+  campaignId  String
+  rank        Int
+  score       Float
+  signals     Json
+  windowStart DateTime @db.Timestamptz(6)
+  computedAt  DateTime @default(now()) @db.Timestamptz(6)
+
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@unique([batchId, rank])
+  @@index([computedAt])
+  @@map("campaign_trending_snapshots")
+}
+
+model Bookmark {
+  id         String   @id
+  userId     String
+  campaignId String
+  createdAt  DateTime @default(now()) @db.Timestamptz(6)
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, campaignId])
+  @@map("bookmarks")
+}
+
+model Submission {
+  id                    String             @id
+  campaignId            String
+  campaignRuleVersionId String
+  creatorId             String
+  socialAccountId       String?
+  platform              SocialPlatform
+  canonicalUrl          String
+  externalContentId     String
+  caption               String?
+  publishedAt           DateTime?          @db.Timestamptz(6)
+  submittedAt           DateTime           @default(now()) @db.Timestamptz(6)
+  reviewStatus          ReviewStatus       @default(SUBMITTED)
+  verificationStatus    VerificationStatus @default(PENDING)
+  verificationSource    VerificationSource @default(API)
+  trackingStartsAt      DateTime?          @db.Timestamptz(6)
+  trackingEndsAt        DateTime?          @db.Timestamptz(6)
+  riskAssessmentId      String?
+  draftId               String?            @unique
+  isSample              Boolean            @default(false)
+  posterUrl             String?
+  /// A reviewer parked this post: it cannot be approved until the hold is released.
+  holdAt                DateTime?          @db.Timestamptz(6)
+  heldBy                String?
+  holdReason            String?
+  /// A brand asked the Zesk team to look at this post.
+  escalatedAt           DateTime?          @db.Timestamptz(6)
+  lastSyncedAt          DateTime?          @db.Timestamptz(6)
+  createdAt             DateTime           @default(now()) @db.Timestamptz(6)
+  updatedAt             DateTime           @updatedAt @db.Timestamptz(6)
+  version               Int                @default(0)
+
+  campaign      Campaign           @relation(fields: [campaignId], references: [id])
+  ruleVersion   CampaignRuleVersion @relation(fields: [campaignRuleVersionId], references: [id])
+  creator       User               @relation(fields: [creatorId], references: [id])
+  socialAccount SocialAccount?     @relation(fields: [socialAccountId], references: [id])
+  draft         ContentDraft?      @relation(fields: [draftId], references: [id])
+  reviews       SubmissionReview[]
+  snapshots     SubmissionMetricSnapshot[]
+  calculations  RewardCalculation[]
+  fraudCases    FraudCase[]
+  fraudAdvisories FraudAdvisoryProjection[]
+  video         ExternalVideo?
+  assessments   RiskAssessment[]
+  notes         SubmissionNote[]
+  syncJobs      MetricSyncJob[]
+
+  @@unique([platform, externalContentId])
+  @@index([campaignId, reviewStatus])
+  @@index([campaignId, platform])
+  @@index([creatorId, submittedAt])
+  @@index([escalatedAt])
+  @@map("submissions")
+}
+
+/// A pre-publication draft for campaigns that require brand approval before posting.
+model ContentDraft {
+  id              String      @id
+  campaignId      String
+  creatorId       String
+  title           String
+  status          DraftStatus @default(PENDING)
+  currentRevision Int         @default(1)
+  createdAt       DateTime    @default(now()) @db.Timestamptz(6)
+  updatedAt       DateTime    @updatedAt @db.Timestamptz(6)
+  version         Int         @default(0)
+
+  campaign   Campaign               @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  creator    User                   @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  revisions  ContentDraftRevision[]
+  reviews    ContentDraftReview[]
+  submission Submission?
+
+  @@index([creatorId, status])
+  @@index([campaignId, status])
+  @@map("content_drafts")
+}
+
+/// Every uploaded version is kept; revisions are never edited in place.
+model ContentDraftRevision {
+  id             String   @id
+  draftId        String
+  revisionNumber Int
+  mediaUrl       String
+  notes          String?
+  createdAt      DateTime @default(now()) @db.Timestamptz(6)
+
+  draft ContentDraft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+
+  @@unique([draftId, revisionNumber])
+  @@map("content_draft_revisions")
+}
+
+model ContentDraftReview {
+  id             String              @id
+  draftId        String
+  revisionNumber Int
+  reviewerId     String
+  decision       DraftReviewDecision
+  note           String?
+  createdAt      DateTime            @default(now()) @db.Timestamptz(6)
+
+  draft ContentDraft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+
+  @@index([draftId, createdAt])
+  @@map("content_draft_reviews")
+}
+
+model SubmissionReview {
+  id              String         @id
+  submissionId    String
+  reviewerId      String
+  decision        ReviewDecision
+  reasonCode      String?
+  note            String?
+  expectedVersion Int
+  createdAt       DateTime       @default(now()) @db.Timestamptz(6)
+
+  submission Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId, createdAt])
+  @@map("submission_reviews")
+}
+
+model SubmissionMetricSnapshot {
+  id                     String             @id
+  submissionId           String
+  metricName             String
+  metricValue            BigInt
+  metricDefinitionVersion String
+  observedAt             DateTime           @db.Timestamptz(6)
+  providerSource         String
+  retrievalStatus        String
+  verificationSource     VerificationSource
+  rawEvidenceRef         String?
+  createdAt              DateTime           @default(now()) @db.Timestamptz(6)
+
+  submission Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@unique([submissionId, metricName, observedAt, providerSource])
+  @@index([submissionId, observedAt])
+  @@map("submission_metric_snapshots")
+}
+
+model LedgerAccount {
+  id           String      @id
+  code         String
+  name         String
+  class        LedgerClass
+  currency     String      @default("INR") @db.Char(3)
+  isSystem     Boolean     @default(true)
+  subledgerKey String      @default("")
+
+  entries    LedgerEntry[]
+  projection BalanceProjection?
+
+  @@unique([code, subledgerKey])
+  @@index([code])
+  @@map("ledger_accounts")
+}
+
+model LedgerTransaction {
+  id                 String        @id
+  kind               LedgerTxnKind
+  referenceType      String
+  referenceId        String
+  idempotencyKey     String        @unique
+  currency           String        @db.Char(3)
+  effectiveAt        DateTime      @db.Timestamptz(6)
+  createdBy          String
+  calculationVersion String?
+  metadata           Json          @default("{}")
+  createdAt          DateTime      @default(now()) @db.Timestamptz(6)
+
+  entries     LedgerEntry[]
+  allocations RewardAllocation[]
+
+  @@index([referenceType, referenceId])
+  @@map("ledger_transactions")
+}
+
+model LedgerEntry {
+  id            String         @id
+  transactionId String
+  accountId     String
+  direction     EntryDirection
+  amountMinor   BigInt
+  createdAt     DateTime       @default(now()) @db.Timestamptz(6)
+
+  transaction LedgerTransaction @relation(fields: [transactionId], references: [id], onDelete: Restrict)
+  account     LedgerAccount     @relation(fields: [accountId], references: [id], onDelete: Restrict)
+
+  @@index([transactionId])
+  @@index([accountId])
+  @@map("ledger_entries")
+}
+
+model BalanceProjection {
+  accountId    String   @id
+  debitTotal   BigInt   @default(0)
+  creditTotal  BigInt   @default(0)
+  balanceMinor BigInt   @default(0)
+  updatedAt    DateTime @updatedAt @db.Timestamptz(6)
+
+  account LedgerAccount @relation(fields: [accountId], references: [id], onDelete: Restrict)
+
+  @@map("balance_projections")
+}
+
+model RewardCalculation {
+  id                String   @id
+  submissionId      String
+  campaignId        String
+  ruleVersionId     String
+  calculationVersion String
+  eligibleViews     BigInt
+  grossMinor        BigInt
+  creatorFeeMinor   BigInt
+  deductionsMinor   BigInt   @default(0)
+  netMinor          BigInt
+  status            String
+  createdAt         DateTime @default(now()) @db.Timestamptz(6)
+
+  submission  Submission         @relation(fields: [submissionId], references: [id])
+  allocations RewardAllocation[]
+
+  @@index([submissionId, createdAt])
+  @@map("reward_calculations")
+}
+
+model RewardAllocation {
+  id                 String   @id
+  submissionId       String
+  campaignId         String
+  payoutRoundId      String
+  calculationId      String
+  amountMinor        BigInt
+  ledgerTransactionId String
+  idempotencyKey     String   @unique
+  createdAt          DateTime @default(now()) @db.Timestamptz(6)
+
+  calculation      RewardCalculation @relation(fields: [calculationId], references: [id])
+  payoutRound      PayoutRound       @relation(fields: [payoutRoundId], references: [id])
+  ledgerTransaction LedgerTransaction @relation(fields: [ledgerTransactionId], references: [id])
+
+  @@unique([submissionId, payoutRoundId])
+  @@map("reward_allocations")
+}
+
+model PayoutRound {
+  id            String            @id
+  campaignId    String
+  roundNumber   Int
+  status        PayoutRoundStatus @default(OPEN)
+  periodStart   DateTime          @db.Timestamptz(6)
+  periodEnd     DateTime          @db.Timestamptz(6)
+  totalGrossMinor BigInt          @default(0)
+  totalNetMinor BigInt            @default(0)
+  closedAt      DateTime?         @db.Timestamptz(6)
+  createdAt     DateTime          @default(now()) @db.Timestamptz(6)
+
+  campaign    Campaign           @relation(fields: [campaignId], references: [id])
+  allocations RewardAllocation[]
+
+  @@unique([campaignId, roundNumber])
+  @@map("payout_rounds")
+}
+
+model Earning {
+  id               String        @id
+  creatorId        String
+  campaignId       String
+  submissionId     String?
+  status           EarningStatus @default(TRACKING)
+  grossMinor       BigInt        @default(0)
+  feeMinor         BigInt        @default(0)
+  netMinor         BigInt        @default(0)
+  availableAt      DateTime?     @db.Timestamptz(6)
+  createdAt        DateTime      @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime      @updatedAt @db.Timestamptz(6)
+
+  user User @relation(fields: [creatorId], references: [id])
+
+  @@index([creatorId, status])
+  @@map("earnings")
+}
+
+model PaymentQuote {
+  id                 String      @id
+  organizationId     String
+  campaignId         String
+  rewardBudgetMinor  BigInt
+  brandFeeMinor      BigInt
+  processingFeeMinor BigInt      @default(0)
+  totalMinor         BigInt
+  currency           String      @default("INR") @db.Char(3)
+  status             QuoteStatus @default(OPEN)
+  expiresAt          DateTime    @db.Timestamptz(6)
+  createdAt          DateTime    @default(now()) @db.Timestamptz(6)
+
+  orders PaymentOrder[]
+
+  @@map("payment_quotes")
+}
+
+model PaymentOrder {
+  id              String        @id
+  organizationId  String
+  campaignId      String
+  quoteId         String
+  provider        String
+  providerOrderId String?       @unique
+  amountMinor     BigInt
+  currency        String        @db.Char(3)
+  status          PaymentStatus @default(CREATED)
+  method          String        @default("SANDBOX")
+  idempotencyKey  String        @unique
+  paidAt          DateTime?     @db.Timestamptz(6)
+  createdAt       DateTime      @default(now()) @db.Timestamptz(6)
+  updatedAt       DateTime      @updatedAt @db.Timestamptz(6)
+
+  organization Organization @relation(fields: [organizationId], references: [id])
+  campaign     Campaign     @relation(fields: [campaignId], references: [id])
+  quote        PaymentQuote @relation(fields: [quoteId], references: [id])
+
+  @@index([organizationId, status])
+  @@map("payment_orders")
+}
+
+model WebhookEvent {
+  id              String    @id
+  provider        String
+  providerEventId String
+  eventType       String
+  payload         Json
+  signatureValid  Boolean
+  processedAt     DateTime? @db.Timestamptz(6)
+  createdAt       DateTime  @default(now()) @db.Timestamptz(6)
+
+  @@unique([provider, providerEventId])
+  @@map("webhook_events")
+}
+
+model PayoutAccount {
+  id                String             @id
+  creatorId         String
+  accountHolderName String
+  accountNumberEnc  Bytes
+  accountNumberMask String
+  ifscEnc           Bytes
+  ifscMask          String
+  accountType       String             @default("SAVINGS")
+  status            PayoutAccountStatus @default(PENDING)
+  verifiedAt        DateTime?          @db.Timestamptz(6)
+  createdAt         DateTime           @default(now()) @db.Timestamptz(6)
+  updatedAt         DateTime           @updatedAt @db.Timestamptz(6)
+
+  creator     User         @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  withdrawals Withdrawal[]
+
+  @@index([creatorId, status])
+  @@map("payout_accounts")
+}
+
+model Withdrawal {
+  id                  String           @id
+  creatorId           String
+  payoutAccountId     String
+  requestedAmountMinor BigInt
+  feeMinor            BigInt           @default(0)
+  deductionMinor      BigInt           @default(0)
+  netMinor            BigInt
+  currency            String           @default("INR") @db.Char(3)
+  status              WithdrawalStatus @default(REQUESTED)
+  providerReference   String?
+  idempotencyKey      String           @unique
+  requestedAt         DateTime         @default(now()) @db.Timestamptz(6)
+  completedAt         DateTime?        @db.Timestamptz(6)
+
+  creator       User          @relation(fields: [creatorId], references: [id])
+  payoutAccount PayoutAccount @relation(fields: [payoutAccountId], references: [id])
+
+  @@index([creatorId, status])
+  @@map("withdrawals")
+}
+
+model PayoutHold {
+  id             String     @id
+  creatorId      String
+  campaignId     String?
+  amountMinor    BigInt
+  reason         String
+  status         HoldStatus @default(ACTIVE)
+  createdBy      String
+  releasedBy     String?
+  createdAt      DateTime   @default(now()) @db.Timestamptz(6)
+  releasedAt     DateTime?  @db.Timestamptz(6)
+
+  creator User @relation(fields: [creatorId], references: [id])
+
+  @@index([creatorId, status])
+  @@map("payout_holds")
+}
+
+model FraudCase {
+  id            String          @id
+  submissionId  String?
+  campaignId    String?
+  creatorId     String?
+  status        FraudCaseStatus @default(OPEN)
+  riskScore     Int             @default(0)
+  riskBand      RiskBand        @default(LOW)
+  signals       Json            @default("[]")
+  assignedTo    String?
+  resolution    String?
+  createdAt     DateTime        @default(now()) @db.Timestamptz(6)
+  updatedAt     DateTime        @updatedAt @db.Timestamptz(6)
+
+  submission Submission? @relation(fields: [submissionId], references: [id])
+  campaign   Campaign?   @relation(fields: [campaignId], references: [id])
+
+  @@index([status, createdAt])
+  @@map("fraud_cases")
+}
+
+model Notification {
+  id        String           @id
+  userId    String
+  type      NotificationType
+  title     String
+  body      String
+  href      String?
+  dedupeKey String           @unique
+  readAt    DateTime?        @db.Timestamptz(6)
+  createdAt DateTime         @default(now()) @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+  @@map("notifications")
+}
+
+/// An expiring, single-use invitation for a future employee. Only the token hash is stored.
+model TeamInvitation {
+  id             String    @id
+  email          String
+  roleId         String
+  tokenHash      String    @unique
+  invitedById    String
+  /// PENDING | ACCEPTED | REVOKED
+  status         String    @default("PENDING")
+  expiresAt      DateTime  @db.Timestamptz(6)
+  acceptedAt     DateTime? @db.Timestamptz(6)
+  acceptedUserId String?
+  revokedAt      DateTime? @db.Timestamptz(6)
+  sendCount      Int       @default(1)
+  lastSentAt     DateTime  @default(now()) @db.Timestamptz(6)
+  createdAt      DateTime  @default(now()) @db.Timestamptz(6)
+
+  role Role @relation(fields: [roleId], references: [id])
+
+  @@index([email, status])
+  @@map("team_invitations")
+}
+
+model AuditLog {
+  id         String   @id
+  actorType  String
+  actorId    String?
+  action     String
+  targetType String
+  targetId   String
+  before     Json?
+  after      Json?
+  reason     String?
+  requestId  String?
+  ipHash     String?
+  createdAt  DateTime @default(now()) @db.Timestamptz(6)
+
+  actor User? @relation(fields: [actorId], references: [id])
+
+  @@index([targetType, targetId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model OutboxEvent {
+  id           String    @id
+  topic        String
+  payload      Json
+  createdAt    DateTime  @default(now()) @db.Timestamptz(6)
+  dispatchedAt DateTime? @db.Timestamptz(6)
+  attempts     Int       @default(0)
+  nextAttemptAt DateTime? @db.Timestamptz(6)
+
+  @@index([dispatchedAt, createdAt])
+  @@map("outbox_events")
+}
+
+/// Append-only receipt projection for synthetic fraud advisory deliveries.
+model FraudAdvisoryProjection {
+  id             String   @id
+  submissionId   String
+  eventId        String   @unique
+  correlationId  String
+  receiptId      String
+  advisoryStatus String
+  createdAt      DateTime @default(now()) @db.Timestamptz(6)
+
+  submission Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId, createdAt])
+  @@map("fraud_advisory_projections")
+}
+
+model IdempotencyRecord {
+  key            String
+  scope          String
+  requestHash    String
+  responseStatus Int
+  responseBody   Json
+  createdAt      DateTime @default(now()) @db.Timestamptz(6)
+
+  @@id([key, scope])
+  @@map("idempotency_records")
+}
+
+model FeatureFlag {
+  key         String   @id
+  enabled     Boolean  @default(false)
+  description String?
+  updatedBy   String?
+  updatedAt   DateTime @updatedAt @db.Timestamptz(6)
+
+  @@map("feature_flags")
+}
+
+model PlatformSetting {
+  key       String   @id
+  value     Json
+  updatedBy String?
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@map("platform_settings")
+}
+
+model ReconciliationItem {
+  id            String   @id
+  runDate       DateTime @db.Date
+  kind          String
+  referenceType String
+  referenceId   String
+  expectedMinor BigInt?
+  actualMinor   BigInt?
+  status        String   @default("OPEN")
+  note          String?
+  createdAt     DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([runDate, status])
+  @@map("reconciliation_items")
+}
+
+/// A call or demo request from the public site. Stored before any scheduling happens.
+model Inquiry {
+  id                  String   @id
+  /// BRAND or AGENCY: which public form it came from.
+  audience            String
+  status              String   @default("NEW")
+  /// Client-generated key so a retried submit never creates a second row.
+  submissionKey       String   @unique
+  name                String
+  email               String
+  phone               String?
+  companyName         String
+  website             String?
+  businessType        String?
+  industry            String?
+  monthlyRevenueRange String?
+  monthlyBudgetRange  String?
+  clientCampaignSpend String?
+  mainGoal            String?
+  referralSource      String?
+  campaignInterest    String
+  hasContent          String?
+  ranSimilarCampaigns String?
+  exampleUrl          String?
+  launchTimeline      String?
+  notes               String?
+  userId              String?
+  createdAt           DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([status, createdAt])
+  @@index([email])
+  @@map("inquiries")
+}
+
+/// What the platform itself says about a submitted post (title, author, thumbnail, availability).
+/// Filled from official public endpoints; never from the creator.
+model ExternalVideo {
+  submissionId    String         @id
+  platform        SocialPlatform
+  externalId      String
+  title           String?
+  authorName      String?
+  authorUrl       String?
+  thumbnailUrl    String?
+  durationSeconds Int?
+  /// Player size the platform reports; tells portrait from landscape.
+  width           Int?
+  height          Int?
+  publishedAt     DateTime?      @db.Timestamptz(6)
+  /// AVAILABLE | UNAVAILABLE | UNKNOWN
+  availability    String         @default("UNKNOWN")
+  embeddable      Boolean?
+  metadataSource  String?
+  lastCheckedAt   DateTime?      @db.Timestamptz(6)
+  lastError       String?
+  createdAt       DateTime       @default(now()) @db.Timestamptz(6)
+  updatedAt       DateTime       @updatedAt @db.Timestamptz(6)
+
+  submission Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@map("external_videos")
+}
+
+/// One run of the content integrity rules. Append-only: a new run never edits an old one.
+model RiskAssessment {
+  id             String   @id
+  submissionId   String
+  /// LOW | MODERATE | HIGH | INSUFFICIENT_DATA | MANUAL_REVIEW
+  classification String
+  signals        Json     @default("[]")
+  checks         Json     @default("[]")
+  missing        Json     @default("[]")
+  recommendation String
+  passedCount    Int      @default(0)
+  attentionCount Int      @default(0)
+  ruleVersion    String
+  /// SUBMITTED | VERIFIED | METRICS | SYNC | RECHECK | DECISION
+  trigger        String
+  createdBy      String?
+  createdAt      DateTime @default(now()) @db.Timestamptz(6)
+
+  submission Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId, createdAt])
+  @@map("risk_assessments")
+}
+
+/// Notes, clarification requests and replies attached to a submission. Never edited or deleted.
+model SubmissionNote {
+  id           String   @id
+  submissionId String
+  authorId     String
+  /// BRAND (the campaign's workspace and Zesk) | ADMIN (Zesk only) | CREATOR (shared with the creator)
+  audience     String
+  /// NOTE | CLARIFICATION_REQUEST | CLARIFICATION_REPLY | ESCALATION | HOLD | RELEASE | OVERRIDE
+  kind         String
+  body         String
+  createdAt    DateTime @default(now()) @db.Timestamptz(6)
+
+  submission Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId, createdAt])
+  @@map("submission_notes")
+}
+
+/// A request to re-read a post from its platform. At most one is open per submission.
+model MetricSyncJob {
+  id           String         @id
+  submissionId String
+  platform     SocialPlatform
+  /// SCHEDULED | MANUAL
+  trigger      String
+  /// QUEUED | RUNNING | DONE | FAILED | SKIPPED
+  status       String         @default("QUEUED")
+  attempts     Int            @default(0)
+  runAfter     DateTime       @default(now()) @db.Timestamptz(6)
+  startedAt    DateTime?      @db.Timestamptz(6)
+  finishedAt   DateTime?      @db.Timestamptz(6)
+  result       Json?
+  error        String?
+  requestedBy  String?
+  createdAt    DateTime       @default(now()) @db.Timestamptz(6)
+
+  submission Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([status, runAfter])
+  @@index([submissionId, createdAt])
+  @@map("metric_sync_jobs")
+}
+
+/// Rolling health of one platform capability, for example "YOUTUBE:metadata".
+model IntegrationHealth {
+  key                 String    @id
+  lastSuccessAt       DateTime? @db.Timestamptz(6)
+  lastFailureAt       DateTime? @db.Timestamptz(6)
+  lastError           String?
+  consecutiveFailures Int       @default(0)
+  updatedAt           DateTime  @updatedAt @db.Timestamptz(6)
+
+  @@map("integration_health")
+}

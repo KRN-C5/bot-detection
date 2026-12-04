@@ -1,0 +1,852 @@
+{
+  "dataset_hash": "7abbab3458baa30e640675647b614835fdd9a222a3ef68a94fe63888e4907e7f",
+  "generator": "extended-v1",
+  "n": 248,
+  "creator_count": 73,
+  "connected_group_count": 25,
+  "labels": {
+    "constructed": 72,
+    "legitimate": 120,
+    "ambiguous": 56
+  },
+  "advisory_status_counts": {
+    "Potential bot risk": 84,
+    "Insufficient data": 96,
+    "Review required": 27,
+    "No unusual activity detected": 41
+  },
+  "advisory_by_scenario": {
+    "ratio": {
+      "Potential bot risk": 7,
+      "Insufficient data": 1
+    },
+    "similar": {
+      "Potential bot risk": 2,
+      "No unusual activity detected": 6
+    },
+    "acceleration": {
+      "Potential bot risk": 6,
+      "No unusual activity detected": 2
+    },
+    "uncertain": {
+      "Insufficient data": 8
+    },
+    "withdrawal": {
+      "Insufficient data": 8
+    },
+    "inflated": {
+      "Review required": 8
+    },
+    "organic": {
+      "No unusual activity detected": 5,
+      "Potential bot risk": 1,
+      "Review required": 2
+    },
+    "incompatible": {
+      "Insufficient data": 8
+    },
+    "uniform": {
+      "Insufficient data": 8
+    },
+    "gradual": {
+      "Potential bot risk": 5,
+      "No unusual activity detected": 3
+    },
+    "burst": {
+      "Potential bot risk": 8
+    },
+    "large": {
+      "No unusual activity detected": 6,
+      "Potential bot risk": 2
+    },
+    "reset": {
+      "Insufficient data": 8
+    },
+    "combined": {
+      "Review required": 8
+    },
+    "promotion": {
+      "Review required": 3,
+      "Potential bot risk": 5
+    },
+    "duplicate": {
+      "No unusual activity detected": 4,
+      "Potential bot risk": 3,
+      "Insufficient data": 1
+    },
+    "irregular": {
+      "Review required": 1,
+      "Potential bot risk": 1,
+      "No unusual activity detected": 6
+    },
+    "missing": {
+      "Insufficient data": 8
+    },
+    "small": {
+      "Insufficient data": 6,
+      "No unusual activity detected": 2
+    },
+    "sparse": {
+      "Insufficient data": 8
+    },
+    "incomplete": {
+      "Insufficient data": 8
+    },
+    "viral_ratio": {
+      "Potential bot risk": 8
+    },
+    "correction": {
+      "Insufficient data": 8
+    },
+    "delayed": {
+      "Insufficient data": 8
+    },
+    "viral": {
+      "Potential bot risk": 8
+    },
+    "indistinguishable_organic": {
+      "No unusual activity detected": 5,
+      "Potential bot risk": 1,
+      "Review required": 2
+    },
+    "collaboration": {
+      "Review required": 3,
+      "Potential bot risk": 5
+    },
+    "external_surge": {
+      "Potential bot risk": 8
+    },
+    "new_creator": {
+      "Insufficient data": 8
+    },
+    "audience_change": {
+      "Potential bot risk": 6,
+      "No unusual activity detected": 2
+    },
+    "legitimate_ratio": {
+      "Potential bot risk": 8
+    }
+  },
+  "methods": {
+    "referral": {
+      "tp": 18,
+      "fp": 9,
+      "fn": 53,
+      "tn": 76,
+      "eligible_positive": 72,
+      "eligible_negative": 120,
+      "coverage": 0.8125,
+      "recall_conditional": 0.2535211267605634,
+      "recall_all": 0.25,
+      "fpr_conditional": 0.10588235294117647,
+      "fpr_all": 0.075,
+      "precision": 0.6666666666666666,
+      "f1": 0.3673469387755102,
+      "abstained": 36,
+      "accuracy_conditional": 0.6025641025641025,
+      "balanced_accuracy_conditional": 0.5738193869096935,
+      "fnr_conditional": 0.7464788732394366,
+      "scenarios": {
+        "acceleration": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "audience_change": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "burst": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "collaboration": {
+          "n": 8,
+          "positive": 3,
+          "abstained": 0
+        },
+        "combined": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "correction": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "delayed": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 6
+        },
+        "duplicate": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 1
+        },
+        "external_surge": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "gradual": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "incompatible": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "incomplete": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "indistinguishable_organic": {
+          "n": 8,
+          "positive": 2,
+          "abstained": 0
+        },
+        "inflated": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "irregular": {
+          "n": 8,
+          "positive": 1,
+          "abstained": 0
+        },
+        "large": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "legitimate_ratio": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "missing": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 6
+        },
+        "new_creator": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "organic": {
+          "n": 8,
+          "positive": 2,
+          "abstained": 0
+        },
+        "promotion": {
+          "n": 8,
+          "positive": 3,
+          "abstained": 0
+        },
+        "ratio": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "reset": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "similar": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "small": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 5
+        },
+        "sparse": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "uncertain": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "uniform": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "viral": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "viral_ratio": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "withdrawal": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        }
+      },
+      "cluster_recall_95": [
+        0.15789473684210525,
+        0.34753925120772944
+      ]
+    },
+    "behavior": {
+      "tp": 45,
+      "fp": 59,
+      "fn": 27,
+      "tn": 37,
+      "eligible_positive": 72,
+      "eligible_negative": 120,
+      "coverage": 0.875,
+      "recall_conditional": 0.625,
+      "recall_all": 0.625,
+      "fpr_conditional": 0.6145833333333334,
+      "fpr_all": 0.49166666666666664,
+      "precision": 0.4326923076923077,
+      "f1": 0.5113636363636364,
+      "abstained": 24,
+      "accuracy_conditional": 0.4880952380952381,
+      "balanced_accuracy_conditional": 0.5052083333333333,
+      "fnr_conditional": 0.375,
+      "scenarios": {
+        "acceleration": {
+          "n": 8,
+          "positive": 6,
+          "abstained": 0
+        },
+        "audience_change": {
+          "n": 8,
+          "positive": 6,
+          "abstained": 0
+        },
+        "burst": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "collaboration": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "combined": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "correction": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "delayed": {
+          "n": 8,
+          "positive": 2,
+          "abstained": 0
+        },
+        "duplicate": {
+          "n": 8,
+          "positive": 3,
+          "abstained": 0
+        },
+        "external_surge": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "gradual": {
+          "n": 8,
+          "positive": 5,
+          "abstained": 0
+        },
+        "incompatible": {
+          "n": 8,
+          "positive": 2,
+          "abstained": 0
+        },
+        "incomplete": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "indistinguishable_organic": {
+          "n": 8,
+          "positive": 1,
+          "abstained": 0
+        },
+        "inflated": {
+          "n": 8,
+          "positive": 2,
+          "abstained": 0
+        },
+        "irregular": {
+          "n": 8,
+          "positive": 1,
+          "abstained": 0
+        },
+        "large": {
+          "n": 8,
+          "positive": 2,
+          "abstained": 0
+        },
+        "legitimate_ratio": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "missing": {
+          "n": 8,
+          "positive": 2,
+          "abstained": 0
+        },
+        "new_creator": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "organic": {
+          "n": 8,
+          "positive": 1,
+          "abstained": 0
+        },
+        "promotion": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "ratio": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "reset": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "similar": {
+          "n": 8,
+          "positive": 2,
+          "abstained": 0
+        },
+        "small": {
+          "n": 8,
+          "positive": 1,
+          "abstained": 0
+        },
+        "sparse": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "uncertain": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "uniform": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "viral": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "viral_ratio": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "withdrawal": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        }
+      },
+      "cluster_recall_95": [
+        0.5304728220402085,
+        0.7222383354350567
+      ]
+    },
+    "mad": {
+      "tp": 19,
+      "fp": 50,
+      "fn": 45,
+      "tn": 44,
+      "eligible_positive": 72,
+      "eligible_negative": 120,
+      "coverage": 0.8229166666666666,
+      "recall_conditional": 0.296875,
+      "recall_all": 0.2638888888888889,
+      "fpr_conditional": 0.5319148936170213,
+      "fpr_all": 0.4166666666666667,
+      "precision": 0.2753623188405797,
+      "f1": 0.2857142857142857,
+      "abstained": 34,
+      "accuracy_conditional": 0.3987341772151899,
+      "balanced_accuracy_conditional": 0.38248005319148937,
+      "fnr_conditional": 0.703125,
+      "scenarios": {
+        "acceleration": {
+          "n": 8,
+          "positive": 4,
+          "abstained": 0
+        },
+        "audience_change": {
+          "n": 8,
+          "positive": 4,
+          "abstained": 0
+        },
+        "burst": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "collaboration": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "combined": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "correction": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "delayed": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "duplicate": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "external_surge": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "gradual": {
+          "n": 8,
+          "positive": 3,
+          "abstained": 0
+        },
+        "incompatible": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "incomplete": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "indistinguishable_organic": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "inflated": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "irregular": {
+          "n": 8,
+          "positive": 2,
+          "abstained": 0
+        },
+        "large": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "legitimate_ratio": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "missing": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "new_creator": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "organic": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "promotion": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "ratio": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "reset": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "similar": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "small": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 2
+        },
+        "sparse": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "uncertain": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "uniform": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "viral": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "viral_ratio": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "withdrawal": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        }
+      },
+      "cluster_recall_95": [
+        0.18578154425612053,
+        0.41029713114754096
+      ]
+    },
+    "iqr": {
+      "tp": 20,
+      "fp": 49,
+      "fn": 44,
+      "tn": 47,
+      "eligible_positive": 72,
+      "eligible_negative": 120,
+      "coverage": 0.8333333333333334,
+      "recall_conditional": 0.3125,
+      "recall_all": 0.2777777777777778,
+      "fpr_conditional": 0.5104166666666666,
+      "fpr_all": 0.4083333333333333,
+      "precision": 0.2898550724637681,
+      "f1": 0.3007518796992481,
+      "abstained": 32,
+      "accuracy_conditional": 0.41875,
+      "balanced_accuracy_conditional": 0.4010416666666667,
+      "fnr_conditional": 0.6875,
+      "scenarios": {
+        "acceleration": {
+          "n": 8,
+          "positive": 4,
+          "abstained": 0
+        },
+        "audience_change": {
+          "n": 8,
+          "positive": 4,
+          "abstained": 0
+        },
+        "burst": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "collaboration": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "combined": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "correction": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "delayed": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "duplicate": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "external_surge": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "gradual": {
+          "n": 8,
+          "positive": 4,
+          "abstained": 0
+        },
+        "incompatible": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "incomplete": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "indistinguishable_organic": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "inflated": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "irregular": {
+          "n": 8,
+          "positive": 1,
+          "abstained": 0
+        },
+        "large": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "legitimate_ratio": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "missing": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "new_creator": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "organic": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "promotion": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "ratio": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "reset": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "similar": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "small": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 0
+        },
+        "sparse": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "uncertain": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "uniform": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        },
+        "viral": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "viral_ratio": {
+          "n": 8,
+          "positive": 8,
+          "abstained": 0
+        },
+        "withdrawal": {
+          "n": 8,
+          "positive": 0,
+          "abstained": 8
+        }
+      },
+      "cluster_recall_95": [
+        0.21008064516129032,
+        0.4437895927601809
+      ]
+    }
+  }
+}

@@ -1,0 +1,764 @@
+{
+  "synthetic_only": true,
+  "thresholds": {
+    "2.0": {
+      "details": {
+        "normal_organic": {
+          "expected_anomaly": false,
+          "status": "normal",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 103.0,
+            "baseline": 100.0,
+            "expected_range": {
+              "lower": 85.174,
+              "upper": 114.826
+            },
+            "deviation": 3.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "normal",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        },
+        "genuine_viral": {
+          "expected_anomaly": false,
+          "status": "alert",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 900.0,
+            "baseline": 100.0,
+            "expected_range": {
+              "lower": 85.174,
+              "upper": 114.826
+            },
+            "deviation": 800.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "alert",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        },
+        "gradual_growth": {
+          "expected_anomaly": false,
+          "status": "alert",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 130.0,
+            "baseline": 100.0,
+            "expected_range": {
+              "lower": 70.348,
+              "upper": 129.652
+            },
+            "deviation": 30.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "alert",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        },
+        "unexplained_spike": {
+          "expected_anomaly": true,
+          "status": "alert",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 9000.0,
+            "baseline": 1000.0,
+            "expected_range": {
+              "lower": 851.74,
+              "upper": 1148.26
+            },
+            "deviation": 8000.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_music",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "alert",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        },
+        "regular_activity": {
+          "expected_anomaly": true,
+          "status": "insufficient_data",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 100.0,
+            "baseline": 100.0,
+            "expected_range": null,
+            "deviation": 0.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "insufficient_data",
+            "explanation": "Zero MAD; no statistical threshold is available."
+          }
+        },
+        "unusual_ratios": {
+          "expected_anomaly": true,
+          "status": "normal",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 100.0,
+            "baseline": 100.0,
+            "expected_range": {
+              "lower": 85.174,
+              "upper": 114.826
+            },
+            "deviation": 0.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "normal",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        },
+        "missing_measurement": {
+          "expected_anomaly": false,
+          "status": "insufficient_data",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": null,
+            "baseline": null,
+            "expected_range": null,
+            "deviation": null,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "insufficient_data",
+            "explanation": "Requires three contiguous prior intervals and a current interval."
+          }
+        },
+        "delayed_reporting": {
+          "expected_anomaly": false,
+          "status": "normal",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 100.0,
+            "baseline": 100.0,
+            "expected_range": {
+              "lower": 85.174,
+              "upper": 114.826
+            },
+            "deviation": 0.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "normal",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        },
+        "provider_correction": {
+          "expected_anomaly": false,
+          "status": "insufficient_data",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": null,
+            "baseline": null,
+            "expected_range": null,
+            "deviation": null,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "insufficient_data",
+            "explanation": "Requires three contiguous prior intervals and a current interval."
+          }
+        },
+        "new_creator": {
+          "expected_anomaly": false,
+          "status": "insufficient_data",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 100.0,
+            "baseline": null,
+            "expected_range": null,
+            "deviation": null,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T01:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "insufficient_data",
+            "explanation": "Requires three contiguous prior intervals and a current interval."
+          }
+        },
+        "different_category_small": {
+          "expected_anomaly": false,
+          "status": "normal",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 102.0,
+            "baseline": 100.0,
+            "expected_range": {
+              "lower": 85.174,
+              "upper": 114.826
+            },
+            "deviation": 2.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_gaming",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "normal",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        }
+      },
+      "anomalous_scenarios_flagged": 1,
+      "anomalous_scenarios_total": 3,
+      "benign_scenarios_flagged": 2,
+      "benign_scenarios_total": 8
+    },
+    "3.0": {
+      "details": {
+        "normal_organic": {
+          "expected_anomaly": false,
+          "status": "normal",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 103.0,
+            "baseline": 100.0,
+            "expected_range": {
+              "lower": 77.761,
+              "upper": 122.239
+            },
+            "deviation": 3.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "normal",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        },
+        "genuine_viral": {
+          "expected_anomaly": false,
+          "status": "alert",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 900.0,
+            "baseline": 100.0,
+            "expected_range": {
+              "lower": 77.761,
+              "upper": 122.239
+            },
+            "deviation": 800.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "alert",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        },
+        "gradual_growth": {
+          "expected_anomaly": false,
+          "status": "normal",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 130.0,
+            "baseline": 100.0,
+            "expected_range": {
+              "lower": 55.522,
+              "upper": 144.478
+            },
+            "deviation": 30.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "normal",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        },
+        "unexplained_spike": {
+          "expected_anomaly": true,
+          "status": "alert",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 9000.0,
+            "baseline": 1000.0,
+            "expected_range": {
+              "lower": 777.61,
+              "upper": 1222.3899999999999
+            },
+            "deviation": 8000.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_music",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "alert",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        },
+        "regular_activity": {
+          "expected_anomaly": true,
+          "status": "insufficient_data",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 100.0,
+            "baseline": 100.0,
+            "expected_range": null,
+            "deviation": 0.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "insufficient_data",
+            "explanation": "Zero MAD; no statistical threshold is available."
+          }
+        },
+        "unusual_ratios": {
+          "expected_anomaly": true,
+          "status": "normal",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 100.0,
+            "baseline": 100.0,
+            "expected_range": {
+              "lower": 77.761,
+              "upper": 122.239
+            },
+            "deviation": 0.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "normal",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        },
+        "missing_measurement": {
+          "expected_anomaly": false,
+          "status": "insufficient_data",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": null,
+            "baseline": null,
+            "expected_range": null,
+            "deviation": null,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "insufficient_data",
+            "explanation": "Requires three contiguous prior intervals and a current interval."
+          }
+        },
+        "delayed_reporting": {
+          "expected_anomaly": false,
+          "status": "normal",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 100.0,
+            "baseline": 100.0,
+            "expected_range": {
+              "lower": 77.761,
+              "upper": 122.239
+            },
+            "deviation": 0.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "normal",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        },
+        "provider_correction": {
+          "expected_anomaly": false,
+          "status": "insufficient_data",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": null,
+            "baseline": null,
+            "expected_range": null,
+            "deviation": null,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "insufficient_data",
+            "explanation": "Requires three contiguous prior intervals and a current interval."
+          }
+        },
+        "new_creator": {
+          "expected_anomaly": false,
+          "status": "insufficient_data",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 100.0,
+            "baseline": null,
+            "expected_range": null,
+            "deviation": null,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T01:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "insufficient_data",
+            "explanation": "Requires three contiguous prior intervals and a current interval."
+          }
+        },
+        "different_category_small": {
+          "expected_anomaly": false,
+          "status": "normal",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 102.0,
+            "baseline": 100.0,
+            "expected_range": {
+              "lower": 77.761,
+              "upper": 122.239
+            },
+            "deviation": 2.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_gaming",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "normal",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        }
+      },
+      "anomalous_scenarios_flagged": 1,
+      "anomalous_scenarios_total": 3,
+      "benign_scenarios_flagged": 1,
+      "benign_scenarios_total": 8
+    },
+    "5.0": {
+      "details": {
+        "normal_organic": {
+          "expected_anomaly": false,
+          "status": "normal",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 103.0,
+            "baseline": 100.0,
+            "expected_range": {
+              "lower": 62.935,
+              "upper": 137.065
+            },
+            "deviation": 3.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "normal",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        },
+        "genuine_viral": {
+          "expected_anomaly": false,
+          "status": "alert",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 900.0,
+            "baseline": 100.0,
+            "expected_range": {
+              "lower": 62.935,
+              "upper": 137.065
+            },
+            "deviation": 800.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "alert",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        },
+        "gradual_growth": {
+          "expected_anomaly": false,
+          "status": "normal",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 130.0,
+            "baseline": 100.0,
+            "expected_range": {
+              "lower": 25.870000000000005,
+              "upper": 174.13
+            },
+            "deviation": 30.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "normal",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        },
+        "unexplained_spike": {
+          "expected_anomaly": true,
+          "status": "alert",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 9000.0,
+            "baseline": 1000.0,
+            "expected_range": {
+              "lower": 629.35,
+              "upper": 1370.65
+            },
+            "deviation": 8000.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_music",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "alert",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        },
+        "regular_activity": {
+          "expected_anomaly": true,
+          "status": "insufficient_data",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 100.0,
+            "baseline": 100.0,
+            "expected_range": null,
+            "deviation": 0.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "insufficient_data",
+            "explanation": "Zero MAD; no statistical threshold is available."
+          }
+        },
+        "unusual_ratios": {
+          "expected_anomaly": true,
+          "status": "normal",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 100.0,
+            "baseline": 100.0,
+            "expected_range": {
+              "lower": 62.935,
+              "upper": 137.065
+            },
+            "deviation": 0.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "normal",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        },
+        "missing_measurement": {
+          "expected_anomaly": false,
+          "status": "insufficient_data",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": null,
+            "baseline": null,
+            "expected_range": null,
+            "deviation": null,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "insufficient_data",
+            "explanation": "Requires three contiguous prior intervals and a current interval."
+          }
+        },
+        "delayed_reporting": {
+          "expected_anomaly": false,
+          "status": "normal",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 100.0,
+            "baseline": 100.0,
+            "expected_range": {
+              "lower": 62.935,
+              "upper": 137.065
+            },
+            "deviation": 0.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "normal",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        },
+        "provider_correction": {
+          "expected_anomaly": false,
+          "status": "insufficient_data",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": null,
+            "baseline": null,
+            "expected_range": null,
+            "deviation": null,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "insufficient_data",
+            "explanation": "Requires three contiguous prior intervals and a current interval."
+          }
+        },
+        "new_creator": {
+          "expected_anomaly": false,
+          "status": "insufficient_data",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 100.0,
+            "baseline": null,
+            "expected_range": null,
+            "deviation": null,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_education",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T01:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "insufficient_data",
+            "explanation": "Requires three contiguous prior intervals and a current interval."
+          }
+        },
+        "different_category_small": {
+          "expected_anomaly": false,
+          "status": "normal",
+          "signal": {
+            "signal": "view_velocity_mad",
+            "observed": 102.0,
+            "baseline": 100.0,
+            "expected_range": {
+              "lower": 62.935,
+              "upper": 137.065
+            },
+            "deviation": 2.0,
+            "provenance": {
+              "source": "synthetic_provider",
+              "content_id": "synthetic_gaming",
+              "definition": "synthetic_cumulative_views_v1",
+              "observed_at": "2026-01-01T06:00:00Z"
+            },
+            "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+            "status": "normal",
+            "explanation": "Current views per hour compared with preceding interval median and MAD."
+          }
+        }
+      },
+      "anomalous_scenarios_flagged": 1,
+      "anomalous_scenarios_total": 3,
+      "benign_scenarios_flagged": 1,
+      "benign_scenarios_total": 8
+    }
+  },
+  "claim_discrepancy_fixture": {
+    "status": "ok",
+    "claim_minus_provider": 10,
+    "provenance": {
+      "claim": "client_claim",
+      "provider": "caller_supplied_evidence"
+    },
+    "limitations": "Difference is not proof of fraud or independent provider verification."
+  },
+  "elapsed_seconds": 0.0015438330000000014,
+  "scenario_evaluations": 33,
+  "process_peak_rss_bytes_macos": 13860864
+}

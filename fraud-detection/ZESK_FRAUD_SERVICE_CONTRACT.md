@@ -1,0 +1,11 @@
+# Proposed independent service contract
+
+This is a design proposal, not an implemented API. Zesk derives organization and campaign membership from its authenticated session and durable database joins. A dedicated delivery worker authenticates to the fraud service with short-lived audience-bound service identity and TLS/mTLS. The receiving service independently maps the verified service identity to authorized tenants. The synthetic local token and private fixture grants are not production identity.
+
+A versioned event should contain event_id, tenant_id, campaign_id, submission_id, creator_id, content provider/id, type, occurred_at, produced_at, source version and trace ID. Evidence events add metric definition, period boundaries, observed/retrieved timestamps, completeness, source provenance and immutable revision. Do not transmit provider tokens, wallet balances or unnecessary profile data. Resolve changed ownership and revocation before accepting new evidence.
+
+Use an independent transactional outbox record and delivery status, unique (tenant,event_id), canonical payload digest and conflict response. Consumer persists receipt, evidence revision and assessment atomically. Exact replay returns the original receipt; reused ID with altered content conflicts. Per-submission revision ordering and deterministic correction lineage prevent stale overwrites. A separate event per consumer avoids the current shared dispatcher acknowledging an unrecognized topic.
+
+Proposed operational limits for later benchmarking: finite connection/read deadline, bounded retry with jitter and a dead-letter queue; cap payload and concurrency. Treat 429/5xx/timeouts as retryable within retention and authorization constraints; reject invalid or untrusted scope, quarantine conflicts and alert operators. Do not log credentials or evidence bodies. Expose aggregate readiness/liveness and authorized per-tenant health; degraded service must not stop ordinary submission, settlement or payouts.
+
+Responses for campaigners contain only authorized submission ID and advisory label. Administrators receive separately authorized detailed case/evidence/history. No service response approves, rejects, blocks or releases money.

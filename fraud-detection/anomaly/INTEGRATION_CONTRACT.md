@@ -1,0 +1,7 @@
+# Future integration contract
+
+Research module only, no network endpoint or Node integration exists. A future trusted adapter could pass a tenant-scoped, authorized series into extract(), with content_id, source, definition, observed_at and optional cumulative views, likes, comments and retrieved_at. It must resolve ownership, provider entitlement and metric semantics outside this module. Client-claimed provider identities are not verification. Do not pass real data until use and retention are approved.
+
+extract returns provenance, observed values, missing fields, potential correction and available features. detect returns signal, status, observed value, baseline, expected range, deviation, explanation, provenance and limitations. Status is alert, normal or insufficient_data. Incompatible input from extract must remain incomparable at the orchestration layer; detect abstains on it. compare_claim separately returns comparison status and difference for a matching period and definition.
+
+A production contract must add explicit revision lineage, evidence IDs, tenant identity from authentication, as-of semantics, schema and rule versions, resource limits, event deduplication, error handling and durable audit history. A later service must retain distinct reconciliation receipts, ML predictions and anomaly signals. They are not combined into a fraud score or a payout action. Phase 2A receipts do not contain the historical snapshots needed by this prototype.

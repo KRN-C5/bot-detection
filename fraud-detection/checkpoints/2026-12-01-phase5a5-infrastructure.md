@@ -1,0 +1,1 @@
+Phase 5A.5 preparation: experimental PostgreSQL schema and parameterized read/migration helpers saved. They are not wired to the service or runtime verified. Separate synthetic database Compose override saved; Docker is unavailable. Continue tests, documents and backup.

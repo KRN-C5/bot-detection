@@ -1,0 +1,1890 @@
+{
+  "version": "synthetic_history_features_v1",
+  "synthetic": true,
+  "splits": {
+    "development": {
+      "seed": 50701,
+      "overall": {
+        "n": 200,
+        "confusion": {
+          "tp": 16,
+          "fp": 7,
+          "fn": 48,
+          "tn": 73
+        },
+        "precision": 0.6956521739130435,
+        "recall": 0.25,
+        "f1": 0.367816091954023,
+        "fpr": 0.0875,
+        "fnr": 0.75,
+        "referral_rate": 0.115,
+        "behavioral_rate": 0.405,
+        "insufficient_rate": 0.245
+      },
+      "by_group": {
+        "ambiguous": {
+          "n": 56,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.19642857142857142,
+          "insufficient_rate": 0.5535714285714286
+        },
+        "constructed": {
+          "n": 64,
+          "confusion": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 48,
+            "tn": 0
+          },
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "fpr": null,
+          "fnr": 0.75,
+          "referral_rate": 0.25,
+          "behavioral_rate": 0.625,
+          "insufficient_rate": 0.0
+        },
+        "legitimate": {
+          "n": 80,
+          "confusion": {
+            "tp": 0,
+            "fp": 7,
+            "fn": 0,
+            "tn": 73
+          },
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fpr": 0.0875,
+          "fnr": null,
+          "referral_rate": 0.0875,
+          "behavioral_rate": 0.375,
+          "insufficient_rate": 0.225
+        }
+      },
+      "by_scenario": {
+        "acceleration": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.25,
+          "insufficient_rate": 0.0
+        },
+        "burst": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "fnr": 1.0,
+          "referral_rate": 0.0,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "combined": {
+          "n": 8,
+          "confusion": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null,
+          "fnr": 0.0,
+          "referral_rate": 1.0,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "correction": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 0.0
+        },
+        "delayed": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.375,
+          "insufficient_rate": 0.625
+        },
+        "duplicate": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "fnr": 1.0,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.375,
+          "insufficient_rate": 0.0
+        },
+        "gradual": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "fnr": 1.0,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.125,
+          "insufficient_rate": 0.0
+        },
+        "incompatible": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.25,
+          "insufficient_rate": 0.0
+        },
+        "incomplete": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 1.0
+        },
+        "inflated": {
+          "n": 8,
+          "confusion": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null,
+          "fnr": 0.0,
+          "referral_rate": 1.0,
+          "behavioral_rate": 0.25,
+          "insufficient_rate": 0.0
+        },
+        "irregular": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 7
+          },
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fpr": 0.125,
+          "fnr": null,
+          "referral_rate": 0.125,
+          "behavioral_rate": 0.125,
+          "insufficient_rate": 0.0
+        },
+        "large": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.5,
+          "insufficient_rate": 0.0
+        },
+        "missing": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.125,
+          "insufficient_rate": 0.875
+        },
+        "organic": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "tn": 5
+          },
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fpr": 0.375,
+          "fnr": null,
+          "referral_rate": 0.375,
+          "behavioral_rate": 0.25,
+          "insufficient_rate": 0.0
+        },
+        "promotion": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "tn": 5
+          },
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fpr": 0.375,
+          "fnr": null,
+          "referral_rate": 0.375,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "ratio": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "fnr": 1.0,
+          "referral_rate": 0.0,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "reset": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 0.0
+        },
+        "similar": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "fnr": 1.0,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.25,
+          "insufficient_rate": 0.0
+        },
+        "small": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.25,
+          "insufficient_rate": 0.625
+        },
+        "sparse": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 1.0
+        },
+        "uncertain": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 1.0
+        },
+        "uniform": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "fnr": 1.0,
+          "referral_rate": 0.0,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "viral": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "viral_ratio": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "withdrawal": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 1.0
+        }
+      },
+      "rule_flags": {
+        "claim_discrepancy": {
+          "n": 200,
+          "confusion": {
+            "tp": 16,
+            "fp": 7,
+            "fn": 48,
+            "tn": 73
+          },
+          "precision": 0.6956521739130435,
+          "recall": 0.25,
+          "f1": 0.367816091954023,
+          "fpr": 0.0875,
+          "fnr": 0.75,
+          "referral_rate": 0.115,
+          "behavioral_rate": 0.405,
+          "insufficient_rate": 0.245
+        },
+        "velocity_mad": {
+          "n": 200,
+          "confusion": {
+            "tp": 18,
+            "fp": 19,
+            "fn": 46,
+            "tn": 61
+          },
+          "precision": 0.4864864864864865,
+          "recall": 0.28125,
+          "f1": 0.3564356435643564,
+          "fpr": 0.2375,
+          "fnr": 0.71875,
+          "referral_rate": 0.225,
+          "behavioral_rate": 0.405,
+          "insufficient_rate": 0.245
+        },
+        "likes_ratio_mad": {
+          "n": 200,
+          "confusion": {
+            "tp": 23,
+            "fp": 8,
+            "fn": 41,
+            "tn": 72
+          },
+          "precision": 0.7419354838709677,
+          "recall": 0.359375,
+          "f1": 0.4842105263157895,
+          "fpr": 0.1,
+          "fnr": 0.640625,
+          "referral_rate": 0.2,
+          "behavioral_rate": 0.405,
+          "insufficient_rate": 0.245
+        },
+        "comments_ratio_mad": {
+          "n": 200,
+          "confusion": {
+            "tp": 3,
+            "fp": 5,
+            "fn": 61,
+            "tn": 75
+          },
+          "precision": 0.375,
+          "recall": 0.046875,
+          "f1": 0.08333333333333333,
+          "fpr": 0.0625,
+          "fnr": 0.953125,
+          "referral_rate": 0.05,
+          "behavioral_rate": 0.405,
+          "insufficient_rate": 0.245
+        },
+        "rate_regularity": {
+          "n": 200,
+          "confusion": {
+            "tp": 10,
+            "fp": 2,
+            "fn": 54,
+            "tn": 78
+          },
+          "precision": 0.8333333333333334,
+          "recall": 0.15625,
+          "f1": 0.2631578947368421,
+          "fpr": 0.025,
+          "fnr": 0.84375,
+          "referral_rate": 0.06,
+          "behavioral_rate": 0.405,
+          "insufficient_rate": 0.245
+        }
+      },
+      "sparse": {
+        "n": 24,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8
+        },
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "fpr": 0.0,
+        "fnr": null,
+        "referral_rate": 0.0,
+        "behavioral_rate": 0.0,
+        "insufficient_rate": 1.0
+      },
+      "viral": {
+        "n": 8,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8
+        },
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "fpr": 0.0,
+        "fnr": null,
+        "referral_rate": 0.0,
+        "behavioral_rate": 1.0,
+        "insufficient_rate": 0.0
+      },
+      "projection": {
+        "n": 144,
+        "persistence_mae": 563.7361111111111,
+        "mean_absolute_error": 194.39236111111111,
+        "coverage": 0.3402777777777778
+      },
+      "repeated_deliveries": 8
+    },
+    "validation": {
+      "seed": 50702,
+      "overall": {
+        "n": 200,
+        "confusion": {
+          "tp": 16,
+          "fp": 4,
+          "fn": 48,
+          "tn": 76
+        },
+        "precision": 0.8,
+        "recall": 0.25,
+        "f1": 0.38095238095238093,
+        "fpr": 0.05,
+        "fnr": 0.75,
+        "referral_rate": 0.1,
+        "behavioral_rate": 0.395,
+        "insufficient_rate": 0.25
+      },
+      "by_group": {
+        "ambiguous": {
+          "n": 56,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.21428571428571427,
+          "insufficient_rate": 0.5535714285714286
+        },
+        "constructed": {
+          "n": 64,
+          "confusion": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 48,
+            "tn": 0
+          },
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "fpr": null,
+          "fnr": 0.75,
+          "referral_rate": 0.25,
+          "behavioral_rate": 0.609375,
+          "insufficient_rate": 0.0
+        },
+        "legitimate": {
+          "n": 80,
+          "confusion": {
+            "tp": 0,
+            "fp": 4,
+            "fn": 0,
+            "tn": 76
+          },
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fpr": 0.05,
+          "fnr": null,
+          "referral_rate": 0.05,
+          "behavioral_rate": 0.35,
+          "insufficient_rate": 0.2375
+        }
+      },
+      "by_scenario": {
+        "acceleration": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.125,
+          "insufficient_rate": 0.0
+        },
+        "burst": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "fnr": 1.0,
+          "referral_rate": 0.0,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "combined": {
+          "n": 8,
+          "confusion": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null,
+          "fnr": 0.0,
+          "referral_rate": 1.0,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "correction": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 0.0
+        },
+        "delayed": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.5,
+          "insufficient_rate": 0.5
+        },
+        "duplicate": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "fnr": 1.0,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.25,
+          "insufficient_rate": 0.0
+        },
+        "gradual": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "fnr": 1.0,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.375,
+          "insufficient_rate": 0.0
+        },
+        "incompatible": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.375,
+          "insufficient_rate": 0.0
+        },
+        "incomplete": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 1.0
+        },
+        "inflated": {
+          "n": 8,
+          "confusion": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null,
+          "fnr": 0.0,
+          "referral_rate": 1.0,
+          "behavioral_rate": 0.25,
+          "insufficient_rate": 0.0
+        },
+        "irregular": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 7
+          },
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fpr": 0.125,
+          "fnr": null,
+          "referral_rate": 0.125,
+          "behavioral_rate": 0.25,
+          "insufficient_rate": 0.0
+        },
+        "large": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.375,
+          "insufficient_rate": 0.0
+        },
+        "missing": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.125,
+          "insufficient_rate": 0.875
+        },
+        "organic": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 7
+          },
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fpr": 0.125,
+          "fnr": null,
+          "referral_rate": 0.125,
+          "behavioral_rate": 0.25,
+          "insufficient_rate": 0.0
+        },
+        "promotion": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 6
+          },
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fpr": 0.25,
+          "fnr": null,
+          "referral_rate": 0.25,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "ratio": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "fnr": 1.0,
+          "referral_rate": 0.0,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "reset": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 0.0
+        },
+        "similar": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "fnr": 1.0,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 0.0
+        },
+        "small": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 0.875
+        },
+        "sparse": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 1.0
+        },
+        "uncertain": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 1.0
+        },
+        "uniform": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "fnr": 1.0,
+          "referral_rate": 0.0,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "viral": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "viral_ratio": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "withdrawal": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 1.0
+        }
+      },
+      "rule_flags": {
+        "claim_discrepancy": {
+          "n": 200,
+          "confusion": {
+            "tp": 16,
+            "fp": 4,
+            "fn": 48,
+            "tn": 76
+          },
+          "precision": 0.8,
+          "recall": 0.25,
+          "f1": 0.38095238095238093,
+          "fpr": 0.05,
+          "fnr": 0.75,
+          "referral_rate": 0.1,
+          "behavioral_rate": 0.395,
+          "insufficient_rate": 0.25
+        },
+        "velocity_mad": {
+          "n": 200,
+          "confusion": {
+            "tp": 22,
+            "fp": 18,
+            "fn": 42,
+            "tn": 62
+          },
+          "precision": 0.55,
+          "recall": 0.34375,
+          "f1": 0.4230769230769231,
+          "fpr": 0.225,
+          "fnr": 0.65625,
+          "referral_rate": 0.24,
+          "behavioral_rate": 0.395,
+          "insufficient_rate": 0.25
+        },
+        "likes_ratio_mad": {
+          "n": 200,
+          "confusion": {
+            "tp": 20,
+            "fp": 10,
+            "fn": 44,
+            "tn": 70
+          },
+          "precision": 0.6666666666666666,
+          "recall": 0.3125,
+          "f1": 0.425531914893617,
+          "fpr": 0.125,
+          "fnr": 0.6875,
+          "referral_rate": 0.2,
+          "behavioral_rate": 0.395,
+          "insufficient_rate": 0.25
+        },
+        "comments_ratio_mad": {
+          "n": 200,
+          "confusion": {
+            "tp": 5,
+            "fp": 4,
+            "fn": 59,
+            "tn": 76
+          },
+          "precision": 0.5555555555555556,
+          "recall": 0.078125,
+          "f1": 0.136986301369863,
+          "fpr": 0.05,
+          "fnr": 0.921875,
+          "referral_rate": 0.05,
+          "behavioral_rate": 0.395,
+          "insufficient_rate": 0.25
+        },
+        "rate_regularity": {
+          "n": 200,
+          "confusion": {
+            "tp": 8,
+            "fp": 2,
+            "fn": 56,
+            "tn": 78
+          },
+          "precision": 0.8,
+          "recall": 0.125,
+          "f1": 0.21621621621621623,
+          "fpr": 0.025,
+          "fnr": 0.875,
+          "referral_rate": 0.055,
+          "behavioral_rate": 0.395,
+          "insufficient_rate": 0.25
+        }
+      },
+      "sparse": {
+        "n": 24,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8
+        },
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "fpr": 0.0,
+        "fnr": null,
+        "referral_rate": 0.0,
+        "behavioral_rate": 0.0,
+        "insufficient_rate": 1.0
+      },
+      "viral": {
+        "n": 8,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8
+        },
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "fpr": 0.0,
+        "fnr": null,
+        "referral_rate": 0.0,
+        "behavioral_rate": 1.0,
+        "insufficient_rate": 0.0
+      },
+      "projection": {
+        "n": 144,
+        "persistence_mae": 596.7013888888889,
+        "mean_absolute_error": 215.15972222222223,
+        "coverage": 0.3055555555555556
+      },
+      "repeated_deliveries": 8
+    },
+    "held_out": {
+      "seed": 50703,
+      "overall": {
+        "n": 200,
+        "confusion": {
+          "tp": 16,
+          "fp": 5,
+          "fn": 48,
+          "tn": 75
+        },
+        "precision": 0.7619047619047619,
+        "recall": 0.25,
+        "f1": 0.3764705882352941,
+        "fpr": 0.0625,
+        "fnr": 0.75,
+        "referral_rate": 0.105,
+        "behavioral_rate": 0.415,
+        "insufficient_rate": 0.24
+      },
+      "by_group": {
+        "ambiguous": {
+          "n": 56,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.19642857142857142,
+          "insufficient_rate": 0.5357142857142857
+        },
+        "constructed": {
+          "n": 64,
+          "confusion": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 48,
+            "tn": 0
+          },
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "fpr": null,
+          "fnr": 0.75,
+          "referral_rate": 0.25,
+          "behavioral_rate": 0.59375,
+          "insufficient_rate": 0.0
+        },
+        "legitimate": {
+          "n": 80,
+          "confusion": {
+            "tp": 0,
+            "fp": 5,
+            "fn": 0,
+            "tn": 75
+          },
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fpr": 0.0625,
+          "fnr": null,
+          "referral_rate": 0.0625,
+          "behavioral_rate": 0.425,
+          "insufficient_rate": 0.225
+        }
+      },
+      "by_scenario": {
+        "acceleration": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.625,
+          "insufficient_rate": 0.0
+        },
+        "burst": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "fnr": 1.0,
+          "referral_rate": 0.0,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "combined": {
+          "n": 8,
+          "confusion": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null,
+          "fnr": 0.0,
+          "referral_rate": 1.0,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "correction": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 0.0
+        },
+        "delayed": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.25,
+          "insufficient_rate": 0.75
+        },
+        "duplicate": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "fnr": 1.0,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 0.0
+        },
+        "gradual": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "fnr": 1.0,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.375,
+          "insufficient_rate": 0.0
+        },
+        "incompatible": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.125,
+          "insufficient_rate": 0.0
+        },
+        "incomplete": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 1.0
+        },
+        "inflated": {
+          "n": 8,
+          "confusion": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null,
+          "fnr": 0.0,
+          "referral_rate": 1.0,
+          "behavioral_rate": 0.25,
+          "insufficient_rate": 0.0
+        },
+        "irregular": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 6
+          },
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fpr": 0.25,
+          "fnr": null,
+          "referral_rate": 0.25,
+          "behavioral_rate": 0.375,
+          "insufficient_rate": 0.0
+        },
+        "large": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.125,
+          "insufficient_rate": 0.0
+        },
+        "missing": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.25,
+          "insufficient_rate": 0.75
+        },
+        "organic": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 7
+          },
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fpr": 0.125,
+          "fnr": null,
+          "referral_rate": 0.125,
+          "behavioral_rate": 0.5,
+          "insufficient_rate": 0.0
+        },
+        "promotion": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "tn": 6
+          },
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fpr": 0.25,
+          "fnr": null,
+          "referral_rate": 0.25,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "ratio": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "fnr": 1.0,
+          "referral_rate": 0.0,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "reset": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 0.0
+        },
+        "similar": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "fnr": 1.0,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.125,
+          "insufficient_rate": 0.0
+        },
+        "small": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.375,
+          "insufficient_rate": 0.5
+        },
+        "sparse": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 1.0
+        },
+        "uncertain": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 1.0
+        },
+        "uniform": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "fnr": 1.0,
+          "referral_rate": 0.0,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "viral": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": 0.0,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "viral_ratio": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 1.0,
+          "insufficient_rate": 0.0
+        },
+        "withdrawal": {
+          "n": 8,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "fpr": null,
+          "fnr": null,
+          "referral_rate": 0.0,
+          "behavioral_rate": 0.0,
+          "insufficient_rate": 1.0
+        }
+      },
+      "rule_flags": {
+        "claim_discrepancy": {
+          "n": 200,
+          "confusion": {
+            "tp": 16,
+            "fp": 5,
+            "fn": 48,
+            "tn": 75
+          },
+          "precision": 0.7619047619047619,
+          "recall": 0.25,
+          "f1": 0.3764705882352941,
+          "fpr": 0.0625,
+          "fnr": 0.75,
+          "referral_rate": 0.105,
+          "behavioral_rate": 0.415,
+          "insufficient_rate": 0.24
+        },
+        "velocity_mad": {
+          "n": 200,
+          "confusion": {
+            "tp": 19,
+            "fp": 19,
+            "fn": 45,
+            "tn": 61
+          },
+          "precision": 0.5,
+          "recall": 0.296875,
+          "f1": 0.37254901960784315,
+          "fpr": 0.2375,
+          "fnr": 0.703125,
+          "referral_rate": 0.24,
+          "behavioral_rate": 0.415,
+          "insufficient_rate": 0.24
+        },
+        "likes_ratio_mad": {
+          "n": 200,
+          "confusion": {
+            "tp": 21,
+            "fp": 12,
+            "fn": 43,
+            "tn": 68
+          },
+          "precision": 0.6363636363636364,
+          "recall": 0.328125,
+          "f1": 0.4329896907216495,
+          "fpr": 0.15,
+          "fnr": 0.671875,
+          "referral_rate": 0.21,
+          "behavioral_rate": 0.415,
+          "insufficient_rate": 0.24
+        },
+        "comments_ratio_mad": {
+          "n": 200,
+          "confusion": {
+            "tp": 2,
+            "fp": 5,
+            "fn": 62,
+            "tn": 75
+          },
+          "precision": 0.2857142857142857,
+          "recall": 0.03125,
+          "f1": 0.056338028169014086,
+          "fpr": 0.0625,
+          "fnr": 0.96875,
+          "referral_rate": 0.045,
+          "behavioral_rate": 0.415,
+          "insufficient_rate": 0.24
+        },
+        "rate_regularity": {
+          "n": 200,
+          "confusion": {
+            "tp": 8,
+            "fp": 3,
+            "fn": 56,
+            "tn": 77
+          },
+          "precision": 0.7272727272727273,
+          "recall": 0.125,
+          "f1": 0.21333333333333335,
+          "fpr": 0.0375,
+          "fnr": 0.875,
+          "referral_rate": 0.055,
+          "behavioral_rate": 0.415,
+          "insufficient_rate": 0.24
+        }
+      },
+      "sparse": {
+        "n": 24,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8
+        },
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "fpr": 0.0,
+        "fnr": null,
+        "referral_rate": 0.0,
+        "behavioral_rate": 0.0,
+        "insufficient_rate": 1.0
+      },
+      "viral": {
+        "n": 8,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8
+        },
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "fpr": 0.0,
+        "fnr": null,
+        "referral_rate": 0.0,
+        "behavioral_rate": 1.0,
+        "insufficient_rate": 0.0
+      },
+      "projection": {
+        "n": 144,
+        "persistence_mae": 535.5763888888889,
+        "mean_absolute_error": 197.63194444444446,
+        "coverage": 0.2986111111111111
+      },
+      "repeated_deliveries": 8
+    }
+  }
+}

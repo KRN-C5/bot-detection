@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zesk — Three Directions</title>
+    <style>
+      @import url("./assets/fonts/zesk-fonts.css");
+      :root {
+        --paper: #f4efe6;
+        --carbon: #12110f;
+        --red: #c22e21;
+        --muted: #6f685d;
+        --line: rgba(18, 17, 15, 0.18);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--carbon);
+        font-family: "Manrope", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 1520px; margin: 0 auto; padding: 0 40px; }
+      header { border-bottom: 1px solid var(--line); }
+      .nav {
+        height: 84px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .wordmark {
+        font-family: "Archivo", sans-serif;
+        font-size: 22px;
+        font-weight: 750;
+        letter-spacing: 0.18em;
+      }
+      .wordmark i {
+        display: inline-block;
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: var(--red);
+        margin-left: 9px;
+        transform: translateY(-1px);
+      }
+      .nav span {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .intro {
+        padding: 72px 0 54px;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 80px;
+        border-bottom: 1px solid var(--line);
+      }
+      .eyebrow {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #9e2419;
+      }
+      h1 {
+        font-family: "Newsreader", serif;
+        font-size: clamp(58px, 7vw, 104px);
+        line-height: 0.9;
+        letter-spacing: -0.045em;
+        font-weight: 300;
+        margin: 24px 0 0;
+      }
+      h1 em { color: var(--red); font-weight: 300; }
+      .intro p {
+        font-size: 14px;
+        line-height: 1.75;
+        color: #514b42;
+        max-width: 460px;
+        margin: 0;
+      }
+      .intro .meta {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 9px;
+        line-height: 1.8;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 28px;
+      }
+      .direction {
+        padding: 58px 0 64px;
+        border-bottom: 1px solid var(--line);
+      }
+      .direction-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 24px;
+      }
+      .direction-head .left {
+        display: flex;
+        align-items: baseline;
+        gap: 18px;
+      }
+      .index {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        color: var(--red);
+      }
+      h2 {
+        font-family: "Newsreader", serif;
+        font-size: 44px;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        font-weight: 400;
+        margin: 0;
+      }
+      .direction-head .line {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-align: right;
+      }
+      .shot {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--carbon);
+        box-shadow: 14px 14px 0 rgba(18, 17, 15, 0.08);
+      }
+      .direction-foot {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 40px;
+        margin-top: 26px;
+      }
+      .direction-foot p {
+        font-size: 13px;
+        line-height: 1.7;
+        color: #514b42;
+        margin: 0;
+        max-width: 460px;
+      }
+      .swatches {
+        display: flex;
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .swatch {
+        width: 30px;
+        height: 30px;
+        border: 1px solid rgba(18, 17, 15, 0.2);
+      }
+      .label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 8px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .recommend {
+        margin: 64px 0 84px;
+        padding: 42px;
+        background: var(--carbon);
+        color: var(--paper);
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 60px;
+      }
+      .recommend .label { color: #a8a094; }
+      .recommend h2 { color: var(--paper); font-size: 56px; }
+      .recommend h2 em { color: #ef6a5a; font-style: normal; }
+      .recommend p {
+        font-size: 14px;
+        line-height: 1.75;
+        color: rgba(244, 239, 230, 0.66);
+        margin: 0;
+      }
+      .recommend p + p { margin-top: 16px; }
+      .recommend .quote {
+        font-family: "Newsreader", serif;
+        font-size: 30px;
+        line-height: 1.15;
+        color: var(--paper);
+        margin-bottom: 22px;
+      }
+      footer {
+        padding: 30px 0 60px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        text-transform: uppercase;
+        display: flex;
+        justify-content: space-between;
+      }
+      @media (max-width: 880px) {
+        .wrap { padding: 0 20px; }
+        .intro, .recommend { grid-template-columns: 1fr; gap: 30px; }
+        .direction-foot { grid-template-columns: 1fr; gap: 20px; }
+        .direction-head { align-items: flex-start; flex-direction: column; gap: 12px; }
+        .direction-head .line { text-align: left; }
+        .recommend { padding: 28px; }
+        .recommend h2 { font-size: 42px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <div class="wordmark">ZESK<i></i></div>
+        <span>Identity directions / 30.11.26</span>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="intro">
+        <div>
+          <div class="eyebrow">Phase 02 / Creative concepts</div>
+          <h1>Three ways to make<br />attention <em>pay.</em></h1>
+        </div>
+        <div>
+          <p>
+            Three original art directions for the Zesk creator rewards marketplace. Each one uses
+            the selected red, warm-white and carbon-black territory, but gives it a different job.
+            The comps are 1440 × 900, rendered at 2× from real HTML and CSS.
+          </p>
+          <div class="meta">
+            Reference video: not supplied<br />
+            Original logo: not supplied<br />
+            Wordmark: temporary placeholder
+          </div>
+        </div>
+      </section>
+
+      <section class="direction">
+        <div class="direction-head">
+          <div class="left"><span class="index">01</span><h2>The Ledger</h2></div>
+          <div class="line">Editorial fintech / trust first / recommended</div>
+        </div>
+        <a href="./concepts/direction-a-ledger.png"><img class="shot" src="./concepts/direction-a-ledger.png" alt="The Ledger direction: warm paper hero with editorial serif headline and a campaign statement panel" /></a>
+        <div class="direction-foot">
+          <p><strong>A fair price for attention.</strong> Warm paper, carbon type and one working red. The campaign statement is the signature object: every view, fee and net amount visible.</p>
+          <div>
+            <div class="label">Palette</div>
+            <div class="swatches">
+              <span class="swatch" style="background:#F4EFE6"></span>
+              <span class="swatch" style="background:#FBF8F1"></span>
+              <span class="swatch" style="background:#12110F"></span>
+              <span class="swatch" style="background:#C22E21"></span>
+              <span class="swatch" style="background:#D9D0C1"></span>
+            </div>
+          </div>
+          <p><strong>Type:</strong> Newsreader / Manrope / IBM Plex Mono. <strong>Strengths:</strong> trust, financial legibility, dashboard scalability. <strong>Risk:</strong> can drift too close to a finance newspaper.</p>
+        </div>
+      </section>
+
+      <section class="direction">
+        <div class="direction-head">
+          <div class="left"><span class="index">02</span><h2>The Cut</h2></div>
+          <div class="line">Creator-native / kinetic / launch</div>
+        </div>
+        <a href="./concepts/direction-b-cut.png"><img class="shot" src="./concepts/direction-b-cut.png" alt="The Cut direction: carbon hero with oversized Post Prove Paid typography and a red campaign ticker" /></a>
+        <div class="direction-foot">
+          <p><strong>Post. Prove. Paid.</strong> A cutting room for creator rewards. Hard cuts, film-frame campaign cards and a red splice between the claim and the proof.</p>
+          <div>
+            <div class="label">Palette</div>
+            <div class="swatches">
+              <span class="swatch" style="background:#0D0D0C"></span>
+              <span class="swatch" style="background:#F4EFE5"></span>
+              <span class="swatch" style="background:#EF3E2E"></span>
+              <span class="swatch" style="background:#B52318"></span>
+              <span class="swatch" style="background:#A39D90"></span>
+            </div>
+          </div>
+          <p><strong>Type:</strong> Archivo / Manrope / IBM Plex Mono. <strong>Strengths:</strong> creator energy, social impact, campaign discovery. <strong>Risk:</strong> less suited to long dashboard sessions.</p>
+        </div>
+      </section>
+
+      <section class="direction">
+        <div class="direction-head">
+          <div class="left"><span class="index">03</span><h2>The Commons</h2></div>
+          <div class="line">Human / printed / cultural</div>
+        </div>
+        <a href="./concepts/direction-c-commons.png"><img class="shot" src="./concepts/direction-c-commons.png" alt="The Commons direction: warm paper hero with a red culture field, tilted campaign poster and payout receipt" /></a>
+        <div class="direction-foot">
+          <p><strong>You make the culture. Keep the value.</strong> A public market for attention, built from campaign posters, payout receipts and street-print energy.</p>
+          <div>
+            <div class="label">Palette</div>
+            <div class="swatches">
+              <span class="swatch" style="background:#EFE8DC"></span>
+              <span class="swatch" style="background:#F9F4E9"></span>
+              <span class="swatch" style="background:#171512"></span>
+              <span class="swatch" style="background:#CF3022"></span>
+              <span class="swatch" style="background:#DBD1C1"></span>
+            </div>
+          </div>
+          <p><strong>Type:</strong> Bricolage Grotesque / DM Sans / IBM Plex Mono. <strong>Strengths:</strong> humanity, ownership, cultural distinctiveness. <strong>Risk:</strong> collage conventions become noise at dashboard density.</p>
+        </div>
+      </section>
+
+      <section class="recommend">
+        <div>
+          <div class="label">Recommendation</div>
+          <h2>The Ledger,<br /><em>sharpened.</em></h2>
+        </div>
+        <div>
+          <div class="quote">“A creative marketplace with the legibility of a financial statement.”</div>
+          <p>
+            Choose The Ledger as the core system. Add The Cut's horizontal campaign rail to the
+            homepage and discovery experience. Borrow The Commons' human copy and poster energy for
+            creator stories, campaign artwork and launch moments.
+          </p>
+          <p>
+            No production build starts until this direction is approved. The next phase is the full
+            desktop homepage, mobile composition and product UI set.
+          </p>
+        </div>
+      </section>
+
+      <footer>
+        <span>Zesk / Design directions / 2026</span>
+        <span>Logo and reference video pending</span>
+      </footer>
+    </main>
+  </body>
+</html>

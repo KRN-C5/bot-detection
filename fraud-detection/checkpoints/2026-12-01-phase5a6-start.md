@@ -1,0 +1,1 @@
+Phase 5A.6 in progress. Pre-change backup ../backups/fraud-detection-20261201-175420-phase5a6-before.zip verified. RLS migration prepared for a separate disposable synthetic security database. Existing staging database and volumes remain unchanged.

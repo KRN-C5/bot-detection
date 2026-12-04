@@ -1,0 +1,7 @@
+# Experimental historical baselines
+
+Content baselines compare the latest compatible views/hour against the last five to eight strictly earlier intervals. The median is the location estimate; median absolute deviation measures dispersion; inclusive Q1/Q3 give the interquartile range. Prior rates are equally weighted. A constant history supplies a median but no standardized MAD score. Missing data, mixed definitions and known revisions limit the evidence. Batch observations can mask within-interval variation.
+
+Creator history uses at most eight distinct earlier content IDs, with availability strictly before the current claim window. Matching creator, tenant, grant, provider, metric definition, campaign and content-age band avoids cross-context pooling. At least five records with comparable claim deltas are required. The benchmark evaluates first-day YouTube content. Other age bands, campaign populations, platforms and duration mixes have no demonstrated baseline. Sparse evidence returns null.
+
+One-hour expected engagement is evaluated from a penultimate observation using only measurements retrieved by that origin. The next actual observation is used solely for scoring. The lower/upper bounds add historical hourly Q1/Q3 to the present count; the center adds the median. Last-value persistence supplies a comparison. Coverage is empirical. The interval has no specified confidence level. A future reward, fraud finding or payout change cannot be derived from crossing it.

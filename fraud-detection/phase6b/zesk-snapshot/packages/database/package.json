@@ -1,0 +1,33 @@
+{
+  "name": "@clipx/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "prisma:generate": "prisma generate",
+    "prisma:validate": "prisma validate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:deploy": "prisma migrate deploy",
+    "prisma:studio": "prisma studio",
+    "seed": "tsx prisma/seed.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@clipx/config": "workspace:*",
+    "@clipx/contracts": "workspace:*",
+    "@clipx/utilities": "workspace:*",
+    "@prisma/client": "6.19.3",
+    "embedded-postgres": "19.0.0-beta.20",
+    "@clipx/integrations": "workspace:*"
+  },
+  "devDependencies": {
+    "dotenv": "^17.2.0",
+    "prisma": "6.19.3",
+    "tsx": "^4.19.0"
+  }
+}

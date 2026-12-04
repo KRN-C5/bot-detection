@@ -1,0 +1,9 @@
+{
+  "version": "synthetic_rules_v1",
+  "velocity_mad_multiplier": 3.0,
+  "ratio_mad_multiplier": 3.0,
+  "regularity_cv_max": 0.02,
+  "max_delay_hours": 24,
+  "minimum_prior_intervals": 3,
+  "context_min_peers": 5
+}

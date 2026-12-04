@@ -1,0 +1,25 @@
+services:
+  synthetic:
+    build:
+      context: ..
+      dockerfile: staging/Dockerfile
+    ports:
+      - "127.0.0.1:${ZESK_HOST_PORT:-4400}:4400"
+    environment:
+      ZESK_SHADOW_ENABLED: "0"
+      ZESK_PUBLIC_ORIGIN: http://127.0.0.1:${ZESK_HOST_PORT:-4400}
+    volumes:
+      - synthetic-data:/app/dashboard/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    restart: unless-stopped
+volumes:
+  synthetic-data:

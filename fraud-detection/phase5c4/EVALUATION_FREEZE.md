@@ -1,0 +1,9 @@
+# Phase 5C.4 evaluation freeze
+
+Recorded before reading or scoring the sealed dataset. The prior policy freeze hashes and dataset hash were verified on 3 December 2026. The operational referral is the unchanged Phase 3B rule: reconciliation review required, excluding conflicting, stale or failed evidence. Advisory mapping is synthetic_advisory_v1. Features are synthetic_history_features_v1. Phase 3A config specifies velocity and ratio MAD multipliers 3, rate CV maximum 0.02, three prior intervals and max delay 24 hours.
+
+Evaluate the operational referral, any existing inconclusive behavioral finding, prior-history median/MAD upper threshold 3×1.4826 MAD and prior-history Q3 + 1.5 IQR. Statistical checks require complete quality and five previous intervals under the existing feature contract. The existing rules retain their own data-quality behavior. Count missing baseline as abstention for statistical methods. The operating referral policy abstains only on explicit insufficient-evidence or data-quality outcomes. Behavioral flags are observations and do not cause referrals.
+
+The Phase 5C.3A comparison fitted ephemeral models, but saved no trained model artifact or preselected final threshold. There is no independently frozen eligible ML or ensemble model. Exclude those methods rather than fit or select a model after unsealing. XGBoost, LightGBM and CatBoost are unevaluated. Dataset labels remain outside feature processing.
+
+Use full labeled denominators for overall recall, conditional metrics on non-abstentions, all-record coverage and separately report ambiguous categories. Report confusion matrices with group counts and creator/trajectory clustered bootstrap intervals where numerically defined. Existing synthetic clones remain within connected groups. No model, threshold or policy tuning after evaluation.

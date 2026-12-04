@@ -1,0 +1,5 @@
+# Tenant isolation
+
+The secure-local verifier supplies tenant and subject from the trusted credential file, never from request payloads. Dashboard API checks role permission, then passes the verified digest and trusted credential map into the store. Store queries use tenant and case IDs together. Cases, evidence, revisions, decisions and audit read through the same scoped store. Search and analytics operate on the returned scoped case list. Assignment checks tenant membership of configured reviewer identities. Integration events can only process the packaged synthetic tenant and require an integration-service role for that tenant. Additional tenants need a redesigned provider adapter before actual data can be accepted.
+
+security/test_identity.py populates synthetic cases in two tenants. It checks authorized reads and empty leakage across direct case/evidence requests, scoped case lists, cross-tenant writes, forged payload identity fields, roles and service ingestion. These tests verify the local fixture adapter, not Zesk organization membership, PostgreSQL isolation or production identity delegation.

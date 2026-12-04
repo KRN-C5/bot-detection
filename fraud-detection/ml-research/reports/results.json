@@ -1,0 +1,172 @@
+{
+  "config": {
+    "seed": 42,
+    "test_fraction": 0.2,
+    "validation_fraction_of_remaining": 0.25,
+    "features": [
+      "TOTAL_TOPICS",
+      "UNIQUE_TOPICS",
+      "PAGE_SIMILARITY",
+      "PAGE_VARIANCE",
+      "BOOLEAN_PAGE_VARIANCE"
+    ],
+    "label": "ROBOT"
+  },
+  "analysis": {
+    "sha256": "a8554c29154d144bae063da38259e80d7f3bd7777ab70842cd9e614ef6240730",
+    "rows": 67352,
+    "missing": {
+      "PAGE_SIMILARITY": 8776,
+      "PAGE_VARIANCE": 8776,
+      "BOOLEAN_PAGE_VARIANCE": 8776
+    },
+    "label_counts": {
+      "1": 13494,
+      "0": 53858
+    },
+    "duplicate_ids": 0,
+    "duplicate_feature_rows": 33429
+  },
+  "split_sizes": {
+    "train": 34453,
+    "validation": 8599,
+    "test": 24300
+  },
+  "split_positive_counts": {
+    "train": 5553,
+    "validation": 613,
+    "test": 7328
+  },
+  "models": {
+    "dummy": {
+      "train_seconds": 0.0010485000000000078,
+      "validation": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.071287358995232,
+        "roc_auc": 0.5,
+        "confusion_matrix": [
+          [
+            7986,
+            0
+          ],
+          [
+            613,
+            0
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "inference_seconds_predict_and_proba": 0.00012020900000009327,
+        "inference_rows": 8599
+      },
+      "test": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.30156378600823047,
+        "roc_auc": 0.5,
+        "confusion_matrix": [
+          [
+            16972,
+            0
+          ],
+          [
+            7328,
+            0
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "inference_seconds_predict_and_proba": 0.00020549999999985857,
+        "inference_rows": 24300
+      }
+    },
+    "logistic_regression": {
+      "train_seconds": 0.027541333000000057,
+      "validation": {
+        "precision": 1.0,
+        "recall": 0.013050570962479609,
+        "f1": 0.02576489533011272,
+        "pr_auc": 0.13529097102354637,
+        "roc_auc": 0.6374508775348704,
+        "confusion_matrix": [
+          [
+            7986,
+            0
+          ],
+          [
+            605,
+            8
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "inference_seconds_predict_and_proba": 0.0014969169999998755,
+        "inference_rows": 8599
+      },
+      "test": {
+        "precision": 1.0,
+        "recall": 0.00013646288209606986,
+        "f1": 0.0002728885250375222,
+        "pr_auc": 0.39593897653602406,
+        "roc_auc": 0.6791621597143819,
+        "confusion_matrix": [
+          [
+            16972,
+            0
+          ],
+          [
+            7327,
+            1
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "inference_seconds_predict_and_proba": 0.00315587500000003,
+        "inference_rows": 24300
+      }
+    },
+    "random_forest": {
+      "train_seconds": 1.9919791669999998,
+      "validation": {
+        "precision": 0.6937669376693767,
+        "recall": 0.4176182707993475,
+        "f1": 0.5213849287169042,
+        "pr_auc": 0.5670018457536958,
+        "roc_auc": 0.9187881402568687,
+        "confusion_matrix": [
+          [
+            7873,
+            113
+          ],
+          [
+            357,
+            256
+          ]
+        ],
+        "false_positive_rate": 0.014149762083646381,
+        "inference_seconds_predict_and_proba": 0.08899683299999994,
+        "inference_rows": 8599
+      },
+      "test": {
+        "precision": 0.6258191349934469,
+        "recall": 0.1303220524017467,
+        "f1": 0.21572170770273322,
+        "pr_auc": 0.496385518767708,
+        "roc_auc": 0.7600204054301614,
+        "confusion_matrix": [
+          [
+            16401,
+            571
+          ],
+          [
+            6373,
+            955
+          ]
+        ],
+        "false_positive_rate": 0.03364364836200801,
+        "inference_seconds_predict_and_proba": 0.16325187500000027,
+        "inference_rows": 24300
+      }
+    }
+  },
+  "process_peak_rss_bytes_macos": 139952128
+}

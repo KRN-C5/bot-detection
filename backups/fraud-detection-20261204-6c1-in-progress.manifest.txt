@@ -1,0 +1,9 @@
+Archive: /Users/prathyusha/Documents/ChatGPT/bot dedection/backups/fraud-detection-20261204-6c1-in-progress.zip
+SHA-256: aaa583de59ee98de876c37375e62a61cd26f4944a3c0f90a1c093ecccaf47f5f
+Files: 1917
+Uncompressed bytes: 96546019
+ZIP CRC: passed
+Required Phase 6C contents: passed (12 checked)
+Phase 1/1.5 deliverables: 17 checked against verified pre-change archive; 17 unchanged
+Exclusions verified: secrets, credentials, passwords, tokens, private databases/data, installed dependencies, virtual environments, symlinks, caches, logs, compiled caches
+Pre-change reference SHA-256: a724887fde6c3e7d2152c69a54228164a38553025995498a4392e95531a89182

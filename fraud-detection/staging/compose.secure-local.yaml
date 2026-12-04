@@ -1,0 +1,12 @@
+services:
+  synthetic:
+    environment:
+      ZESK_MODE: secure-local
+      ZESK_CREDENTIAL_FILE: /run/secrets/credentials.json
+      ZESK_SHADOW_ENABLED: "0"
+    secrets:
+      - source: synthetic_credentials
+        target: credentials.json
+secrets:
+  synthetic_credentials:
+    file: ${ZESK_CREDENTIAL_FILE_PATH:?Set a private synthetic credential file}

@@ -1,0 +1,85 @@
+services:
+  postgres:
+    image: zesk-synthetic-postgres:16-patched
+    environment:
+      POSTGRES_USER: zesk_test
+      POSTGRES_DB: zesk_synthetic_phase6b
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_owner_password
+    secrets:
+      - pg_owner_password
+    volumes:
+      - phase6b-postgres:/var/lib/postgresql/data
+    networks:
+      - private
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zesk_test -d zesk_synthetic_phase6b"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    restart: "no"
+  fraud-service:
+    image: zesk5a5synthetic-synthetic:closure
+    user: ${ZESK_6B_CONTAINER_UID:-501}:${ZESK_6B_CONTAINER_GID:-20}
+    environment:
+      ZESK_MODE: secure-local
+      ZESK_PHASE6B_SYNTHETIC: "1"
+      ZESK_SHADOW_ENABLED: "1"
+      ZESK_DB_BACKEND: postgres
+      ZESK_PG_HOST: postgres
+      ZESK_PG_PORT: "5432"
+      ZESK_PG_DATABASE: zesk_synthetic_phase6b
+      ZESK_PG_TENANT_MAP: /run/secrets/tenant_map
+      ZESK_CREDENTIAL_FILE: /run/secrets/credentials
+      ZESK_BIND_ADDRESS: 0.0.0.0
+      DASHBOARD_PORT: "4400"
+    secrets:
+      - source: tenant_map
+        target: tenant_map
+      - source: credentials
+        target: credentials
+      - source: runtime_a
+        target: runtime_a
+      - source: runtime_b
+        target: runtime_b
+    volumes:
+      - type: bind
+        source: ..
+        target: /app
+        read_only: true
+    expose:
+      - "4400"
+    networks:
+      private:
+        aliases:
+          - fraud-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    restart: "no"
+secrets:
+  pg_owner_password:
+    file: ${ZESK_6B_PG_OWNER_PASSWORD_FILE:?Set a private synthetic password file}
+  tenant_map:
+    file: ${ZESK_6B_TENANT_MAP_FILE:?Set private tenant map}
+  credentials:
+    file: ${ZESK_6B_CREDENTIALS_FILE:?Set private service credentials}
+  runtime_a:
+    file: ${ZESK_6B_RUNTIME_A_PASSWORD_FILE:?Set private tenant A DB password}
+  runtime_b:
+    file: ${ZESK_6B_RUNTIME_B_PASSWORD_FILE:?Set private tenant B DB password}
+volumes:
+  phase6b-postgres:
+    name: zesk-phase6b-postgres
+networks:
+  private:
+    name: zesk-phase6b-private
+    internal: true

@@ -1,0 +1,41 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Zesk synthetic fraud service boundary", "version": "2.0.0"},
+  "servers": [{"url": "http://127.0.0.1:45433/integration/v2", "description": "Loopback-only synthetic staging"}],
+  "security": [{"syntheticServiceBearer": []}],
+  "paths": {
+    "/events": {
+      "post": {
+        "operationId": "submitSyntheticAssessmentEvent",
+        "parameters": [
+          {"in":"header","name":"Idempotency-Key","required":true,"schema":{"type":"string","pattern":"^synthetic_[A-Za-z0-9_-]{8,72}$"}},
+          {"in":"header","name":"X-Correlation-ID","required":true,"schema":{"type":"string","pattern":"^synthetic_[A-Za-z0-9_-]{8,72}$"}}
+        ],
+        "requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Event"}}}},
+        "responses":{
+          "200":{"description":"Synthetic advisory receipt","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Receipt"}}}},
+          "400":{"description":"Invalid event"},"403":{"description":"Service identity not authorized"},
+          "404":{"description":"Feature flag disabled"},"409":{"description":"Idempotency conflict"},"503":{"description":"Temporary service or database failure"}
+        }
+      }
+    },
+    "/ready":{"get":{"operationId":"authenticatedReadiness","responses":{"200":{"description":"Ready"},"403":{"description":"Service identity not authorized"},"404":{"description":"Feature flag disabled"},"503":{"description":"Unavailable"}}}}
+  },
+  "components": {
+    "securitySchemes":{"syntheticServiceBearer":{"type":"http","scheme":"bearer"}},
+    "schemas":{
+      "Event":{"type":"object","additionalProperties":false,"required":["schema_version","event_id","event_type","fixture_id","occurred_at","correlation_id"],"properties":{
+        "schema_version":{"const":2},"event_id":{"type":"string","pattern":"^synthetic_[A-Za-z0-9_-]{8,72}$"},
+        "event_type":{"enum":["submission.verification_required","provider.observation_corrected"]},
+        "fixture_id":{"enum":["clip_a_review","clip_b_missing","clip_a_correction"]},
+        "occurred_at":{"type":"string","format":"date-time"},
+        "correlation_id":{"type":"string","pattern":"^synthetic_[A-Za-z0-9_-]{8,72}$"}
+      }},
+      "Receipt":{"type":"object","additionalProperties":false,"required":["schema_version","event_id","receipt_id","correlation_id","status","advisory_status","synthetic"],"properties":{
+        "schema_version":{"const":2},"event_id":{"type":"string"},"receipt_id":{"type":"string"},
+        "correlation_id":{"type":"string"},"status":{"enum":["accepted","duplicate"]},
+        "advisory_status":{"enum":["No unusual activity detected","Potential bot risk","Insufficient data","Review required"]},"synthetic":{"const":true}
+      }}
+    }
+  }
+}

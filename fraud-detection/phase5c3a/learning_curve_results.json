@@ -1,0 +1,22 @@
+[
+  {
+    "training_groups": 30,
+    "validation_groups": 60,
+    "validation_pr_auc": 0.5820568036879237
+  },
+  {
+    "training_groups": 60,
+    "validation_groups": 60,
+    "validation_pr_auc": 0.556826839422784
+  },
+  {
+    "training_groups": 120,
+    "validation_groups": 60,
+    "validation_pr_auc": 0.5928370663957527
+  },
+  {
+    "training_groups": 180,
+    "validation_groups": 60,
+    "validation_pr_auc": 0.6144847849414995
+  }
+]

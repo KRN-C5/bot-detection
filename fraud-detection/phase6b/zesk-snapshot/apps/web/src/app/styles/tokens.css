@@ -1,0 +1,188 @@
+/*
+ * Zesk design tokens.
+ *
+ * Two visual systems, one boundary each:
+ *
+ *   1. Product (default, :root)  red on white in light, red on black in dark.
+ *      Used by Discover, campaign pages, every workspace, auth and dialogs.
+ *      Mode comes from html[data-theme="light" | "dark"]; with no attribute the
+ *      device setting decides, so the first paint never flashes.
+ *
+ *   2. Landing (.zesk-landing)   red, cream, ivory, ink. Light only.
+ *      Scoped to the marketing route wrapper. Nothing outside it can read the
+ *      --z-* tokens, and the product tokens are re-pointed inside it so a shared
+ *      primitive dropped into the landing page picks up the brand palette.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces. Pure neutrals: white in light, black in dark. */
+  --bg: light-dark(#f7f7f7, #0a0a0b);
+  --surface: light-dark(#ffffff, #141415);
+  --surface-2: light-dark(#f1f1f1, #1e1e20);
+  --surface-3: light-dark(#e7e7e7, #29292c);
+  --overlay: light-dark(rgb(23 23 23 / 0.46), rgb(0 0 0 / 0.7));
+
+  /* Text */
+  --text: light-dark(#171717, #f5f5f5);
+  --text-raised: light-dark(#2e2e2e, #dcdcdc);
+  --text-muted: light-dark(#595959, #b4b4b4);
+  --text-subtle: light-dark(#6b6b6b, #979797);
+
+  /* Lines */
+  --border: light-dark(#e4e4e4, #2c2c2f);
+  --border-strong: light-dark(#c6c6c6, #48484c);
+
+  /* Accent: Zesk red is the only brand colour. It marks the primary action and the current selection. */
+  --accent: #e50920;
+  --accent-hover: light-dark(#c90019, #ff263d);
+  --accent-press: light-dark(#a80015, #c90019);
+  --accent-text: light-dark(#c90019, #ff6b78);
+  --accent-tint: light-dark(#fdeaec, #33141a);
+  --on-accent: #ffffff;
+  --focus-ring: light-dark(#171717, #f5f5f5);
+  --selection: light-dark(#fbd0d5, #5c1a24);
+  --selection-text: var(--text);
+
+  /* Status. Each pairs a tint with a text colour that clears 4.5:1 on it, and always ships with an icon and a word. */
+  --success-text: light-dark(#17663f, #8fe0b0);
+  --success-bg: light-dark(#e3f4ea, #15301f);
+  --warning-text: light-dark(#7a4d0b, #ffd58a);
+  --warning-bg: light-dark(#fff1d1, #372b14);
+  --danger-text: light-dark(#8f1d14, #ffb4a8);
+  --danger-bg: light-dark(#fbe6e2, #3d1d19);
+  --danger-solid: light-dark(#8f1d14, #b3261e);
+  --info-text: light-dark(#1f4f82, #a9d0ff);
+  --info-bg: light-dark(#e3eefa, #172a40);
+  /* Elevation: soft layered shadow in light, brightness and a hairline in dark. */
+  --shadow-1: 0 1px 2px light-dark(rgb(23 23 23 / 0.05), transparent);
+  --shadow-2: 0 1px 2px light-dark(rgb(23 23 23 / 0.05), transparent),
+    0 10px 24px -14px light-dark(rgb(23 23 23 / 0.16), transparent);
+  --shadow-pop: 0 12px 32px -8px light-dark(rgb(23 23 23 / 0.18), rgb(0 0 0 / 0.6)),
+    0 2px 6px light-dark(rgb(23 23 23 / 0.06), rgb(0 0 0 / 0.4));
+
+  /* Type. Product rem is 15px (see html rule below), so 0.8125rem = 12px, 0.875rem = 13px. */
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter Variable", "Segoe UI", sans-serif;
+  --font-brand: "Zesk Archivo", "Inter Variable", Arial, sans-serif;
+  --font-quote: "Zesk Newsreader", Georgia, serif;
+  --type-page: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem);
+  --type-section: 1.0625rem;
+  --type-body: 0.9375rem;
+  --type-small: 0.8125rem;
+  --type-caption: 0.75rem;
+
+  /* Space and shape. Compact, desktop-class sizing; touch targets grow on coarse pointers. */
+  --control-h: 2.375rem;
+  --control-h-sm: 2.0625rem;
+  --control-h-xs: 1.75rem;
+  --radius-xs: 0.375rem;
+  --radius-control: 0.5rem;
+  --radius-card: 0.875rem;
+  --radius-media: 1rem;
+  --radius-pill: 999px;
+  --app-width: 80rem;
+  --reading-width: 42.5rem;
+  --rail-w: 14rem;
+  --rail-w-collapsed: 4rem;
+  --top-h: 3.25rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Materials. Translucency only for floating layers: menus, tooltips, sticky bars. */
+  --material-bar: light-dark(rgb(250 250 250 / 0.78), rgb(16 16 18 / 0.72));
+  --material-pop: light-dark(rgb(255 255 255 / 0.86), rgb(34 34 37 / 0.84));
+  --material-tip: light-dark(rgb(28 28 30 / 0.92), rgb(240 240 242 / 0.94));
+  --material-tip-text: light-dark(#fafafa, #141415);
+  --material-blur: saturate(180%) blur(20px);
+  --hairline: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.09));
+  --hairline-strong: light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.16));
+
+  /* Motion */
+  --dur-instant: 90ms;
+  --dur-micro: 140ms;
+  --dur-fast: 180ms;
+  --dur-base: 240ms;
+  --dur-slow: 380ms;
+  --dur-hero: 900ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* A critically damped spring with a 3% overshoot, for popovers, sheets and the sidebar. */
+  --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.051 22.1%, 1.058 24.6%, 1.039 29.3%, 1.008 36.1%, 0.996 42.9%, 1);
+  --dur-spring: 480ms;
+
+  /* Layers */
+  --z-rail: 30;
+  --z-top: 20;
+  --z-overlay: 50;
+  --z-toast: 100;
+}
+
+/* Product surfaces use a 15px rem so every rem-based size is one notch more compact. Percent keeps the user's own font setting. */
+html:not(:has(.zesk-landing)) {
+  font-size: 93.75%;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------ */
+/* Landing page: the Zesk brand world. Light only, by design.          */
+/* ------------------------------------------------------------------ */
+
+.zesk-landing {
+  color-scheme: light;
+
+  --z-red: #e50920;
+  --z-crimson: #c90019;
+  --z-scarlet: #ff263d;
+  --z-cream: #f3f0e5;
+  --z-ivory: #fffdf7;
+  --z-ink: #171717;
+  --z-sand: #e5e0d4;
+  --z-ink-soft: #4a4640;
+  --z-on-red-soft: #ffd9d4;
+
+  --bg: var(--z-cream);
+  --surface: var(--z-ivory);
+  --surface-2: #ebe7da;
+  --surface-3: var(--z-sand);
+  --text: var(--z-ink);
+  --text-raised: #2b2926;
+  --text-muted: var(--z-ink-soft);
+  --text-subtle: #5f5a52;
+  --border: var(--z-sand);
+  --border-strong: #c9c2b1;
+  --accent: var(--z-red);
+  --accent-hover: var(--z-crimson);
+  --accent-press: #a80015;
+  --accent-text: var(--z-crimson);
+  --accent-tint: #fbdcd8;
+  --on-accent: var(--z-ivory);
+  --focus-ring: var(--z-ink);
+  --selection: var(--z-red);
+  --selection-text: var(--z-ivory);
+
+  --wrap: min(100% - 2.5rem, 78rem);
+  --nav-h: 4.5rem;
+}
+
+html:has(.zesk-landing) {
+  color-scheme: light;
+  scrollbar-color: #c9c2b1 transparent;
+}
+
+html:has(.zesk-landing) body {
+  background: #f3f0e5;
+}

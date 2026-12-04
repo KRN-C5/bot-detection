@@ -1,0 +1,5 @@
+# Experiment notes
+
+The first run failed before training because the source contains non-finite numeric values. The first unit run therefore failed its dataset test while the split test passed. The loader was updated to record non-finite values as missing and use training-only median imputation. The rerun results are in results.json. This process-wide memory measurement includes loading and all models. Validation and test sizes are determined by groups, so their row proportions and class rates need not match requested group fractions.
+
+The publisher labels are based partly on user-agent and other heuristics, so evaluation can measure agreement with those heuristics. The dataset lacks a user identifier and timestamp in this CSV. Identical feature groups do not guarantee independent users or time periods. Five features summarize a complete browsing session and may include future events relative to any earlier decision. No claims of deployment readiness, model calibration or fake-video-view accuracy are supported. No model artifact is saved.

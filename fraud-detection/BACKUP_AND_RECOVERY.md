@@ -1,0 +1,15 @@
+# Backup and recovery
+
+With the service stopped or a stable local SQLite database, run `python3 staging/backup.py dashboard/data/shadow-v1.sqlite /secure/path/new-backup.sqlite`. Restore to a new file with the same command using the backup as source. The SQLite online backup API provides a consistent snapshot, destination must not exist, mode is 0600 and integrity_check must pass. Validate the restored data before a separately approved cutover. Encryption, off-host storage, key management, retention and disaster recovery drills remain unresolved. staging/test_safety.py tested copy, restore, integrity and overwrite refusal with synthetic records.
+
+PostgreSQL backup and restoration are not implemented or verified. For an isolated future PostgreSQL test, use an authorized database owner and `pg_dump` to a protected new file, then restore into a separate disposable database using the matching `pg_restore` tooling. Verify counts, revision lineage and audit history before any cutover. Do not point tools at the existing local listener without identifying and authorizing its database. Database restart, migration recovery and unavailability drills remain untested.
+
+## PostgreSQL synthetic verification
+
+A custom-format dump from the isolated container was restored into a separate synthetic database. Source and restored counts matched for cases, observations, audit and hold events (3, 6, 9 and 1 respectively at that time). A container restart preserved those counts. An interrupted transaction was rolled back in a live test. Backups were stored inside the isolated container at /tmp and were not tested as durable off-host backups.
+
+For this exact synthetic project, create a new dump using `docker exec zesk5a5synthetic-database-1 pg_dump -U zesk_test -d zesk_synthetic -Fc -f /tmp/new-synthetic.dump`. Create a separately named disposable database using `docker exec zesk5a5synthetic-database-1 createdb -U zesk_test zesk_synthetic_restore_new`, then restore with `docker exec zesk5a5synthetic-database-1 pg_restore -U zesk_test -d zesk_synthetic_restore_new --exit-on-error /tmp/new-synthetic.dump`. Pick new names to avoid overwriting anything. Verify source and restore counts and evidence lineage. These commands target only the named dedicated container and require it to be running. Real backup security, external storage, retention and recovery procedures remain open.
+
+## PostgreSQL-backed workflow recovery update
+
+A custom-format dump of the isolated PostgreSQL-backed workflow was restored to a new synthetic database. Representative contents matched across claims, observations, evidence, relationships, assessments, decisions, decision-evidence links, audit, correction reviews and manual holds. A separate restored application read the two observations and reviewer decision, then accepted a reviewer transition. The dedicated database container was stopped and restarted: readiness and API returned 503 while down, then recovered, and HTTP tests passed. Dumps remain within the disposable container and are not an off-host disaster-recovery solution. The external backup encryption, retention and production recovery plan remain open.

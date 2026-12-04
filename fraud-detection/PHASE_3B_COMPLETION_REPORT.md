@@ -1,0 +1,15 @@
+# Phase 3B completion report
+
+Built a synthetic-only Python callable orchestrator in phase3b/. It reuses the Phase 3A rule engine and its Phase 2C extraction and reconciliation. A server-configured mock credential maps to a tenant; a server-owned synthetic adapter supplies observations and provenance. Requests cannot supply tenant, observations or provenance. A tenant cannot retrieve a different tenant's case through the callable. These are in-process mock boundaries, not production security.
+
+Evidence normalization preserves original rule details, assigns stable content-derived SHA-256 IDs and retains input-reference hashes. Identical evidence is deduplicated. Findings with the same input reference set share a correlation group; distinct groups do not establish independence. Conflicting, stale, future-dated or incomplete provider records prevent discrepancy referral. A behavioral observation alone remains visible and inconclusive without automatic referral. ML and graph protocols are defined and disabled. No weighted score or fraud verdict is produced.
+
+Separate synthetic evaluation fixtures produced 4/4 injected cases with a behavioral finding or reconciliation referral. Two of four benign cases had behavioral findings and none were referred. This policy can also defer real investigations. One duplicated provider record was removed; evidence deduplication and tenant isolation passed tests. Provider and rule failures returned insufficient evidence, and invalid data failed closed. Results do not demonstrate real-world detection accuracy. See phase3b/EVALUATION.md and evaluation_results.json.
+
+Tests: four new orchestration tests, five Phase 3A tests, five Phase 2C tests, two Phase 2B tests and ten Node tests passed. A single 15-assessment run took 0.004804 seconds and 16,252,928 bytes process-wide peak RSS. These are local single-run measurements. No failed Phase 3B experiment was observed.
+
+Created phase3b/fixtures.py, evidence.py, assessment.py, orchestrator.py, test_orchestrator.py, evaluate.py, evaluation_results.json, CONTRACT.md, README.md and EVALUATION.md, this report and Phase 3B checkpoints. Updated PROGRESS.md, HANDOFF.md, DECISIONS.md, ROADMAP.md and CHANGELOG.md. Earlier deliverables were verified against the backup.
+
+Backup: ../backups/fraud-detection-20261201-151003-phase3b.zip, 80 files verified by SHA-256 and ZIP integrity. Datasets and dependencies were excluded. No live analytics, creator data, deployment or payout changes occurred.
+
+Limitations: no production authentication, durable evidence store, distributed concurrency controls, retention, trusted external provider, independent identity evidence or real-world evaluation. SHA-256 references are not privacy protection. Revisions with differing metadata are conservatively treated as conflicts, with no correction lineage. The mock service cannot demonstrate the independence of evidence from one fixture adapter. Before Phase 3C obtain approval and resolve authorization, retention, provider rights, revision history and reviewer ownership.

@@ -1,0 +1,19 @@
+# Synthetic-only three-tenant example; all files are externally managed private secrets.
+services:
+  synthetic:
+    environment:
+      ZESK_PG_TENANT_MAP: /run/secrets/tenant_map
+    secrets:
+      - source: tenant_map
+        target: tenant_map
+      - source: runtime_b_password
+        target: runtime_b_password
+      - source: runtime_c_password
+        target: runtime_c_password
+secrets:
+  tenant_map:
+    file: ${ZESK_PG_TENANT_MAP_FILE:?Set private tenant map}
+  runtime_b_password:
+    file: ${ZESK_PG_B_PASSWORD_FILE:?Set private tenant B password}
+  runtime_c_password:
+    file: ${ZESK_PG_C_PASSWORD_FILE:?Set private tenant C password}

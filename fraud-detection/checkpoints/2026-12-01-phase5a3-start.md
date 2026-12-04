@@ -1,0 +1,1 @@
+Phase 5A.3 in progress. Pre-change backup ../backups/fraud-detection-20261201-162431-phase5a3-before.zip verified. Local opaque credential verifier and route permission gates saved. Tests and documentation pending. Secure-local is synthetic only.

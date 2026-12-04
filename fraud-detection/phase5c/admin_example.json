@@ -1,0 +1,279 @@
+{
+  "features": {
+    "version": "synthetic_history_features_v1",
+    "synthetic": true,
+    "tenant_id": "synthetic_research",
+    "assessed_at": "2026-01-13T09:00:00Z",
+    "context": {
+      "content_id": "synthetic_ce0ee99e86d8ffb5",
+      "tenant_id": "synthetic_research",
+      "creator": "synthetic_8c4db37f7d15ea2c",
+      "provider": "youtube",
+      "definition": "youtube.data.video.statistics.v1",
+      "grant": "synthetic_8c4db37f7d15ea2c-g1",
+      "campaign": "synthetic_campaign",
+      "age_band": "first_day",
+      "source": "synthetic",
+      "authorization": "granted",
+      "synthetic": true
+    },
+    "supporting_refs": [
+      "4388267e369a159c0e0391d38338b30419ef68aa24f73ed22d8d111113cbafab",
+      "2360fadf46aa3a91287303ce0272bd0e6d66b2dec5f9200e241d78fb7a707c68",
+      "08ef4eccccc8d785ba9a5798112327839dc387a874552bc09bbc842cab334d5b",
+      "f9efb5c3175f195e4fe611ae2eeb97217e27459b940e3d2582f3d1a7cb138e77",
+      "bce9276e237d8f3ef59f1df3146f5221a896426000a54be67d988750948bf051",
+      "8df1e067cccd3da20970f7be65446dd6d5e36b91fd2d3131f53726a8415906fa",
+      "96481d0a0ba157e07c428362ee9a7b10059d5c0ce588afb1828b8460fe81fd40",
+      "dc625bdf360935644cc161c13e81f915876b6f81432057da10bb2491b123e5f8",
+      "f7f12d60a4319fa199e9bc5a3dce24a68fa892ed4ed0e902e13d7bf4ec3dc97c",
+      "831a22da5bab2efd159697648afa7472296f6f7c1e0ca45b4721c4e1b19ada1f",
+      "c6aab0cda3e1504f7a5483c79ce784a49e2c3a6e4e91928d3b5738fd0892ab15",
+      "28de6692ad8285df30970c90b1a4b32c9429dff262de85c3aad296cd6bb124b0",
+      "db3ebab0702ae3fc1c37f8f917ac387ff95ef0b0095eaa8e152ec93daf219104"
+    ],
+    "series": [
+      {
+        "observed_at": "2026-01-12T22:00:00Z",
+        "views": 2486,
+        "likes": 308,
+        "comments": 25
+      },
+      {
+        "observed_at": "2026-01-12T23:00:00Z",
+        "views": 2588,
+        "likes": 290,
+        "comments": 26
+      },
+      {
+        "observed_at": "2026-01-13T00:00:00Z",
+        "views": 2760,
+        "likes": 316,
+        "comments": 28
+      },
+      {
+        "observed_at": "2026-01-13T01:00:00Z",
+        "views": 2925,
+        "likes": 330,
+        "comments": 29
+      },
+      {
+        "observed_at": "2026-01-13T02:00:00Z",
+        "views": 3143,
+        "likes": 374,
+        "comments": 31
+      },
+      {
+        "observed_at": "2026-01-13T03:00:00Z",
+        "views": 3345,
+        "likes": 383,
+        "comments": 33
+      },
+      {
+        "observed_at": "2026-01-13T04:00:00Z",
+        "views": 3583,
+        "likes": 448,
+        "comments": 36
+      },
+      {
+        "observed_at": "2026-01-13T05:00:00Z",
+        "views": 3800,
+        "likes": 435,
+        "comments": 38
+      },
+      {
+        "observed_at": "2026-01-13T06:00:00Z",
+        "views": 4145,
+        "likes": 506,
+        "comments": 41
+      },
+      {
+        "observed_at": "2026-01-13T07:00:00Z",
+        "views": 4495,
+        "likes": 531,
+        "comments": 45
+      },
+      {
+        "observed_at": "2026-01-13T08:00:00Z",
+        "views": 4780,
+        "likes": 608,
+        "comments": 48
+      }
+    ],
+    "quality": "complete",
+    "uncertainty": {
+      "sparse": false,
+      "reset_or_conflict": false,
+      "period_comparison": "ok",
+      "provider_age_hours": 0.0
+    },
+    "absolute_growth": 285,
+    "relative_growth": 0.06340378197997776,
+    "velocity": 285.0,
+    "velocity_change": -65.0,
+    "interval_cv": 0.0,
+    "repeated_rate_fraction": 0.0,
+    "likes_per_view": 0.12719665271966527,
+    "likes_ratio_change": 0.009065395767496182,
+    "comments_per_view": 0.0100418410041841,
+    "comments_ratio_change": 3.0717533661296995e-05,
+    "claimed": 2423,
+    "reported": 2423,
+    "claim_delta": 0,
+    "creator_baseline": {
+      "n": 5,
+      "median": 0,
+      "mad": 0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "iqr": 0.0
+    },
+    "creator_refs": [
+      "d3a723f24c760bf007411ad7ee481abc68990ecc01654454a2e0c8ab43021a14",
+      "e3d035b1739de5a807e2b2d5dde19d1750d01d8439ab4eed2d78848b1ee9469f",
+      "f8caa117a769d3d635f3337674156123f2dc3a632067ab1073e1cf0098559f6e",
+      "8cb661ec867e1ca9dff157ab12e001ff431bad8505d337c3540886ef9af9b791",
+      "98d8680904130c18019cfe325323ad22eda379d0de051260c2691325eb56cf79"
+    ],
+    "submission_delta_from_median": 0,
+    "snapshot_age_hours": 1.0,
+    "completeness": 1.0,
+    "rate_baseline": {
+      "n": 8,
+      "median": 217.5,
+      "mad": 33.0,
+      "q1": 194.5,
+      "q3": 264.75,
+      "iqr": 70.25
+    },
+    "robust_rate_deviation": 1.3796401898384902,
+    "projected": null,
+    "limitation": "Synthetic aggregate counters; intent and unique viewers are unknown."
+  },
+  "findings": [
+    {
+      "signal": "velocity_mad",
+      "feature_version": "synthetic_rules_v1",
+      "supporting_evidence": [
+        "0641ce03a4a5ddd64f124ebee71e02a4c308c932ed6ff9ce51744f6d419431b4",
+        "0da0e5bb8efe504c36403c78d920cb994a5fd3383ba6c2d669a389bdfde55c07",
+        "0fab6555651b2ba74b2b54b5128e7aa333b99d50583f47c63499b7ff03f615b9",
+        "41b34086c7d8ca2dc776d9eb5f76ad25a1db10a78ab760f973d695e24b06a689",
+        "8c14f1be60fba1a79865a674dbf9c1ef303382f5c4991a7c7b1c5eda163c5031",
+        "9b62c9b5f7f4a0ba7e78a10ed60ee401f90137c95102681151335abc224007f5",
+        "a1165fb9198342553a5b486d89d1e78a8377ae088ae7b2e641972b635356535c",
+        "b3cd5e4a2c9d75168a99e2c5fa5bca219d75df47f89dc270bec741344832f7d8",
+        "c2eccbb64fd5fd4f526446da23571f971c28ee53ba26f98e9361bc1e4d54a70c",
+        "e275508b966775247d15bae0d2c93bd234576c68dd7eca5d1bfff1418492823f",
+        "e46f4b9e0c2b3d5088d4924d660040de1f7527c2fe8348c29c091a007bcc8f9b"
+      ],
+      "observed": 285.0,
+      "baseline": {
+        "lower": 77.8792,
+        "upper": 398.12080000000003
+      },
+      "quality": "normal",
+      "limitations": "Aggregate views cannot establish intent; viral distribution can produce the same pattern.",
+      "status": "normal",
+      "category": "behavioral",
+      "assessed_at": "2026-01-13T09:00:00Z"
+    },
+    {
+      "signal": "likes_ratio_mad",
+      "feature_version": "synthetic_rules_v1",
+      "supporting_evidence": [
+        "0641ce03a4a5ddd64f124ebee71e02a4c308c932ed6ff9ce51744f6d419431b4",
+        "0da0e5bb8efe504c36403c78d920cb994a5fd3383ba6c2d669a389bdfde55c07",
+        "0fab6555651b2ba74b2b54b5128e7aa333b99d50583f47c63499b7ff03f615b9",
+        "41b34086c7d8ca2dc776d9eb5f76ad25a1db10a78ab760f973d695e24b06a689",
+        "8c14f1be60fba1a79865a674dbf9c1ef303382f5c4991a7c7b1c5eda163c5031",
+        "9b62c9b5f7f4a0ba7e78a10ed60ee401f90137c95102681151335abc224007f5",
+        "a1165fb9198342553a5b486d89d1e78a8377ae088ae7b2e641972b635356535c",
+        "b3cd5e4a2c9d75168a99e2c5fa5bca219d75df47f89dc270bec741344832f7d8",
+        "c2eccbb64fd5fd4f526446da23571f971c28ee53ba26f98e9361bc1e4d54a70c",
+        "e275508b966775247d15bae0d2c93bd234576c68dd7eca5d1bfff1418492823f",
+        "e46f4b9e0c2b3d5088d4924d660040de1f7527c2fe8348c29c091a007bcc8f9b"
+      ],
+      "observed": 0.12719665271966527,
+      "baseline": [
+        0.10186310491189035,
+        0.13439940899244782
+      ],
+      "quality": "normal",
+      "limitations": "Counts have different measurement definitions and no viewer-level attribution.",
+      "status": "normal",
+      "category": "behavioral",
+      "assessed_at": "2026-01-13T09:00:00Z"
+    },
+    {
+      "signal": "comments_ratio_mad",
+      "feature_version": "synthetic_rules_v1",
+      "supporting_evidence": [
+        "0641ce03a4a5ddd64f124ebee71e02a4c308c932ed6ff9ce51744f6d419431b4",
+        "0da0e5bb8efe504c36403c78d920cb994a5fd3383ba6c2d669a389bdfde55c07",
+        "0fab6555651b2ba74b2b54b5128e7aa333b99d50583f47c63499b7ff03f615b9",
+        "41b34086c7d8ca2dc776d9eb5f76ad25a1db10a78ab760f973d695e24b06a689",
+        "8c14f1be60fba1a79865a674dbf9c1ef303382f5c4991a7c7b1c5eda163c5031",
+        "9b62c9b5f7f4a0ba7e78a10ed60ee401f90137c95102681151335abc224007f5",
+        "a1165fb9198342553a5b486d89d1e78a8377ae088ae7b2e641972b635356535c",
+        "b3cd5e4a2c9d75168a99e2c5fa5bca219d75df47f89dc270bec741344832f7d8",
+        "c2eccbb64fd5fd4f526446da23571f971c28ee53ba26f98e9361bc1e4d54a70c",
+        "e275508b966775247d15bae0d2c93bd234576c68dd7eca5d1bfff1418492823f",
+        "e46f4b9e0c2b3d5088d4924d660040de1f7527c2fe8348c29c091a007bcc8f9b"
+      ],
+      "observed": 0.0100418410041841,
+      "baseline": [
+        0.009788968462182532,
+        0.010211031537817468
+      ],
+      "quality": "normal",
+      "limitations": "Counts have different measurement definitions and no viewer-level attribution.",
+      "status": "normal",
+      "category": "behavioral",
+      "assessed_at": "2026-01-13T09:00:00Z"
+    },
+    {
+      "signal": "rate_regularity",
+      "feature_version": "synthetic_rules_v1",
+      "supporting_evidence": [
+        "0641ce03a4a5ddd64f124ebee71e02a4c308c932ed6ff9ce51744f6d419431b4",
+        "0da0e5bb8efe504c36403c78d920cb994a5fd3383ba6c2d669a389bdfde55c07",
+        "0fab6555651b2ba74b2b54b5128e7aa333b99d50583f47c63499b7ff03f615b9",
+        "41b34086c7d8ca2dc776d9eb5f76ad25a1db10a78ab760f973d695e24b06a689",
+        "8c14f1be60fba1a79865a674dbf9c1ef303382f5c4991a7c7b1c5eda163c5031",
+        "9b62c9b5f7f4a0ba7e78a10ed60ee401f90137c95102681151335abc224007f5",
+        "a1165fb9198342553a5b486d89d1e78a8377ae088ae7b2e641972b635356535c",
+        "b3cd5e4a2c9d75168a99e2c5fa5bca219d75df47f89dc270bec741344832f7d8",
+        "c2eccbb64fd5fd4f526446da23571f971c28ee53ba26f98e9361bc1e4d54a70c",
+        "e275508b966775247d15bae0d2c93bd234576c68dd7eca5d1bfff1418492823f",
+        "e46f4b9e0c2b3d5088d4924d660040de1f7527c2fe8348c29c091a007bcc8f9b"
+      ],
+      "observed": 0.09040839360545586,
+      "baseline": 0.02,
+      "quality": "normal",
+      "limitations": "Sampling intervals may hide bursts; regularity does not establish automation.",
+      "status": "normal",
+      "category": "behavioral",
+      "assessed_at": "2026-01-13T09:00:00Z"
+    }
+  ],
+  "assessment": {
+    "outcome": "no_discrepancy_identified_in_available_evidence",
+    "investigation_referral": false,
+    "supporting_evidence_ids": [],
+    "missing_evidence": [],
+    "benign_explanations": [],
+    "correlation": {
+      "active_groups": 0,
+      "active_findings": 0,
+      "note": "Shared observation references indicate correlation; different references do not prove independence."
+    },
+    "conflicting_evidence": false,
+    "stale_provider": false,
+    "recommended_steps": [
+      "Verify source, period and provider revision",
+      "Review context and obtain independent evidence"
+    ],
+    "limitation": "Research assessment, not a fraud verdict or payout decision."
+  }
+}

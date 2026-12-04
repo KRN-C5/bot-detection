@@ -1,0 +1,29 @@
+services:
+  synthetic:
+    build:
+      context: ..
+      dockerfile: staging/Dockerfile.postgres
+    environment:
+      ZESK_MODE: secure-local
+      ZESK_CREDENTIAL_FILE: /run/secrets/credentials.json
+      ZESK_DB_BACKEND: postgres
+      ZESK_PG_HOST: database
+      ZESK_PG_PORT: "5432"
+      ZESK_PG_DATABASE: ${ZESK_PG_DATABASE:-zesk_synthetic}
+      ZESK_PG_USER: zesk_5a5_runtime
+      ZESK_PG_PASSWORD_FILE: /run/secrets/runtime_password
+      ZESK_SHADOW_ENABLED: "1"
+    secrets:
+      - source: synthetic_credentials
+        target: credentials.json
+      - source: runtime_password
+        target: runtime_password
+    volumes: !reset []
+    depends_on:
+      database:
+        condition: service_healthy
+secrets:
+  synthetic_credentials:
+    file: ${ZESK_CREDENTIAL_FILE_PATH:?Set private synthetic credentials}
+  runtime_password:
+    file: ${ZESK_PG_RUNTIME_PASSWORD_FILE:?Set private runtime password file}

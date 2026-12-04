@@ -1,0 +1,7 @@
+# Synthetic evaluation
+
+The offline evaluation fixture has five cases, including a reviewed sampled non-referred positive and an unresolved case. At synthetic threshold 0.5, policy A refers 3/5, with one reviewed true positive, one reviewed false positive and one sampled missed positive. Reviewed-sample precision and recall are both 0.5. At threshold 0.7, policy B refers 2/5, with one reviewed true positive, zero reviewed false positives and one sampled missed positive. Reviewed-sample precision is 1.0 and recall is 0.5. Two and three cases respectively remain unresolved under the simulated review selection. Evidence coverage is 4/5. These values illustrate selection effects and are not population estimates or a production threshold.
+
+The standard-library test suite covers tenant isolation, unauthorized reassignment and decision, invalid transitions, synthetic viral/legitimate and inconclusive decisions, supported synthetic fraud review, evidence correction, conflicting decisions, reopening, duplicate feedback, missing evidence, sampled deferred cases, foreign-key failure rollback and database reopen. A rejected insert tests transaction recovery; a physical disk failure or concurrent writers were not simulated.
+
+One local run created 30 cases and 120 transactions in 0.06272 seconds, with a 131,072-byte SQLite file and process peak RSS 15,581,184 bytes on macOS. It is a single small synthetic run, not a production throughput or capacity benchmark. See measurement.json and calibration_results.json.

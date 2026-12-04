@@ -1,0 +1,7 @@
+# Final synthetic evaluation
+
+The unchanged conservative referral identified 18 of 72 constructed suspicious records overall and referred nine legitimate records. Conditional FPR was 10.6% on 85 non-abstaining legitimate records. Behavioral findings were much more frequent, including all eight genuine viral fixtures and 59 of 96 non-abstaining legitimate cases. Those behavioral findings do not create investigations under the operational policy. Full denominators, category results and uncertainty are in SEALED_DATASET_EVALUATION_RESULTS.md.
+
+Earlier research showed 25% recall on the Phase 5C.1 held-out fixtures and unstable results across small grouped and independently designed synthetic challenges. The strongest operationally supported capability remains comparable claim reconciliation with evidence provenance and human review. Behavioral statistics are qualified observations. Statistical thresholds, experimental models and ensembles remain research-only. The frozen evaluation did not include eligible trained models; the sealed results do not establish real-world accuracy.
+
+The four advisory labels describe the current assessment and its limitations. In the sealed fixtures, missing measurements were insufficient, matching counts did not preclude behavioral findings, and a discrepancy generated review rather than a confirmed bot finding. These are synthetic contract observations, not proof of real provider authorization or production readiness.

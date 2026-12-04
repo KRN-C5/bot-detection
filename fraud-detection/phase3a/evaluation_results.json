@@ -1,0 +1,205 @@
+{
+  "synthetic_only": true,
+  "splits": {
+    "development": {
+      "cases": [
+        {
+          "name": "dev_normal",
+          "expected_anomaly": false,
+          "signals": [],
+          "baseline_mad": "normal",
+          "insufficient_findings": 1
+        },
+        {
+          "name": "dev_spike",
+          "expected_anomaly": true,
+          "signals": [
+            "velocity_mad"
+          ],
+          "baseline_mad": "alert",
+          "insufficient_findings": 1
+        },
+        {
+          "name": "dev_ratio",
+          "expected_anomaly": true,
+          "signals": [
+            "likes_ratio_mad"
+          ],
+          "baseline_mad": "normal",
+          "insufficient_findings": 1
+        },
+        {
+          "name": "dev_regular",
+          "expected_anomaly": true,
+          "signals": [
+            "rate_regularity"
+          ],
+          "baseline_mad": "insufficient_data",
+          "insufficient_findings": 3
+        }
+      ],
+      "expected_anomalies": 3,
+      "anomalies_flagged": 3,
+      "benign_cases": 1,
+      "benign_flagged": 0,
+      "baseline_anomalies_flagged": 1,
+      "baseline_benign_flagged": 0
+    },
+    "evaluation": {
+      "cases": [
+        {
+          "name": "organic_viral",
+          "expected_anomaly": false,
+          "signals": [
+            "velocity_mad",
+            "comments_ratio_mad"
+          ],
+          "baseline_mad": "alert",
+          "insufficient_findings": 1
+        },
+        {
+          "name": "external_promotion",
+          "expected_anomaly": false,
+          "signals": [
+            "velocity_mad"
+          ],
+          "baseline_mad": "alert",
+          "insufficient_findings": 1
+        },
+        {
+          "name": "audience_change",
+          "expected_anomaly": false,
+          "signals": [
+            "likes_ratio_mad"
+          ],
+          "baseline_mad": "normal",
+          "insufficient_findings": 1
+        },
+        {
+          "name": "category_music",
+          "expected_anomaly": false,
+          "signals": [],
+          "baseline_mad": "normal",
+          "insufficient_findings": 2
+        },
+        {
+          "name": "temporary_spike",
+          "expected_anomaly": true,
+          "signals": [
+            "velocity_mad",
+            "comments_ratio_mad"
+          ],
+          "baseline_mad": "alert",
+          "insufficient_findings": 1
+        },
+        {
+          "name": "sustained_spike",
+          "expected_anomaly": true,
+          "signals": [
+            "velocity_mad",
+            "comments_ratio_mad"
+          ],
+          "baseline_mad": "alert",
+          "insufficient_findings": 1
+        },
+        {
+          "name": "ratio_shift",
+          "expected_anomaly": true,
+          "signals": [
+            "likes_ratio_mad"
+          ],
+          "baseline_mad": "normal",
+          "insufficient_findings": 1
+        },
+        {
+          "name": "regular_pattern",
+          "expected_anomaly": true,
+          "signals": [
+            "rate_regularity"
+          ],
+          "baseline_mad": "insufficient_data",
+          "insufficient_findings": 2
+        },
+        {
+          "name": "new_creator",
+          "expected_anomaly": false,
+          "signals": [],
+          "baseline_mad": "insufficient_data",
+          "insufficient_findings": 5
+        },
+        {
+          "name": "low_volume",
+          "expected_anomaly": false,
+          "signals": [
+            "comments_ratio_mad"
+          ],
+          "baseline_mad": "normal",
+          "insufficient_findings": 1
+        },
+        {
+          "name": "delayed_provider",
+          "expected_anomaly": false,
+          "signals": [],
+          "baseline_mad": "normal",
+          "insufficient_findings": 1
+        },
+        {
+          "name": "provider_correction",
+          "expected_anomaly": false,
+          "signals": [],
+          "baseline_mad": "insufficient_data",
+          "insufficient_findings": 5
+        }
+      ],
+      "expected_anomalies": 4,
+      "anomalies_flagged": 4,
+      "benign_cases": 8,
+      "benign_flagged": 4,
+      "baseline_anomalies_flagged": 2,
+      "baseline_benign_flagged": 2
+    }
+  },
+  "threshold_sensitivity": {
+    "2": [
+      "organic_viral",
+      "external_promotion",
+      "audience_change",
+      "temporary_spike",
+      "sustained_spike",
+      "ratio_shift",
+      "regular_pattern",
+      "low_volume"
+    ],
+    "3": [
+      "organic_viral",
+      "external_promotion",
+      "audience_change",
+      "temporary_spike",
+      "sustained_spike",
+      "ratio_shift",
+      "regular_pattern",
+      "low_volume"
+    ],
+    "5": [
+      "organic_viral",
+      "external_promotion",
+      "audience_change",
+      "temporary_spike",
+      "sustained_spike",
+      "ratio_shift",
+      "regular_pattern"
+    ]
+  },
+  "synthetic_graph": [
+    {
+      "content_id": "shared_video",
+      "claim_count": 2,
+      "creator_count": 2,
+      "campaign_count": 1,
+      "pairs_within_window": 1,
+      "limitation": "Shared content or timing does not establish ownership, coordination or fraud."
+    }
+  ],
+  "elapsed_seconds": 0.033868417000000005,
+  "process_peak_rss_bytes_macos": 15220736
+}

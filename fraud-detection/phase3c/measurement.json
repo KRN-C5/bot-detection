@@ -1,0 +1,8 @@
+{
+  "cases": 30,
+  "transactions": 120,
+  "elapsed_seconds": 0.062717625,
+  "sqlite_bytes": 131072,
+  "process_peak_rss_bytes_macos": 15581184,
+  "note": "Single local synthetic run; not a production benchmark."
+}

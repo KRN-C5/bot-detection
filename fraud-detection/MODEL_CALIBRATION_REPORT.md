@@ -1,0 +1,3 @@
+# Preliminary calibration
+
+phase5c3a/independent.py fits a sigmoid calibration mapping on the separate validation partition of the fitted histogram model. Its Brier score on the accepted synthetic research evaluation was 0.2655 versus 0.2654 before calibration. Binned reliability curves and raw results are in phase5c3a/independent_results.json. Five validation groups and five evaluation groups are inadequate for a stable calibration conclusion. Threshold selection and sigmoid fitting both use validation data, so its performance is optimistic for selection. Scores are not real-world bot probabilities.

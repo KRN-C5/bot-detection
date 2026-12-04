@@ -1,0 +1,1 @@
+Phase 5A.4 closure and 5A.5 underway. Pre-change backup ../backups/fraud-detection-20261201-165241-phase5a5-before.zip verified. Existing unrelated PostgreSQL listener preserved. Docker and PostgreSQL binaries unavailable in PATH.

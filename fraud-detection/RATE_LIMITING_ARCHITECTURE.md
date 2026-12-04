@@ -1,0 +1,11 @@
+# Rate limiting
+
+The synthetic HTTP server applies lock-protected token buckets by direct socket peer before authentication and by verified tenant and route group afterward. Forwarded headers are ignored. A 429 response includes Retry-After. Defaults are 120 tokens per 60 seconds, burst 30, with at most 1,024 bucket keys. Set ZESK_RATE_PER_WINDOW, ZESK_RATE_BURST, ZESK_RATE_WINDOW_SECONDS and ZESK_RATE_MAX_KEYS to positive integers before startup. Inactive keys expire after a full window. When full, new keys fail closed. Local tests cover burst, refill, capacity and concurrent accounting.
+
+The peer bucket applies to all requests on the same direct connection address. On localhost multiple tenants share that address and can affect one another before authentication. Production needs a trusted gateway that isolates authenticated tenant quotas and limits unauthenticated attempts, plus a shared limiter across worker instances. Limits and buckets reset on restart. No workload calibration was performed. All current monitoring and limits are synthetic and process-local.
+
+## Finalization
+
+The direct-peer pre-authentication bucket has ten times the configured per-tenant burst and refill rate. Valid credentials then receive independent verified-subject and tenant buckets for each route group. Tenant A exhausting its verified quota does not consume tenant B's quota in the normal tested case. The larger shared peer bucket still imposes a deliberate aggregate ceiling, so sustained traffic from one local address can affect other tenants. It also bounds unauthenticated attempts. No forwarded or caller-supplied identity headers are used. There is no independent global bucket across different source IPs, and no distributed enforcement or production calibration.
+
+Phase 5A.4 closure adds a process-wide service bucket with `ZESK_RATE_SERVICE_MULTIPLIER`, default 100 times the configured per-tenant rate and burst. Existing peer, verified-subject and tenant buckets remain. The standard HTTPServer handles one request at a time, providing a fixed one-request processing bound with an operating-system connection queue. Slow connections, multiple processes and shared-address exhaustion still require deployment-level protection and measured capacity testing.

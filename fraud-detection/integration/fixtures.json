@@ -1,0 +1,225 @@
+{
+  "campaign": {
+    "id": "synthetic_campaign_z",
+    "organizationId": "synthetic_tenant_a",
+    "brandId": "synthetic_brand_z"
+  },
+  "member": {
+    "campaignId": "synthetic_campaign_z",
+    "creatorId": "synthetic_creator_z",
+    "ruleVersionId": "synthetic_rules_z"
+  },
+  "submissions": [
+    {
+      "id": "synthetic_clip_a",
+      "creatorId": "synthetic_creator_z",
+      "campaignId": "synthetic_campaign_z",
+      "campaignRuleVersionId": "synthetic_rules_z",
+      "platform": "YOUTUBE",
+      "externalContentId": "synthetic_shadow_a"
+    },
+    {
+      "id": "synthetic_clip_b",
+      "creatorId": "synthetic_creator_z",
+      "campaignId": "synthetic_campaign_z",
+      "campaignRuleVersionId": "synthetic_rules_z",
+      "platform": "YOUTUBE",
+      "externalContentId": "synthetic_shadow_b"
+    }
+  ],
+  "events": [
+    {
+      "id": "synthetic_event_a",
+      "topic": "submission.verification_required",
+      "payload": {
+        "submissionId": "synthetic_clip_a",
+        "platform": "YOUTUBE"
+      }
+    },
+    {
+      "id": "synthetic_event_b",
+      "topic": "submission.verification_required",
+      "payload": {
+        "submissionId": "synthetic_clip_b",
+        "platform": "YOUTUBE"
+      }
+    },
+    {
+      "id": "synthetic_event_c",
+      "topic": "synthetic.provider_corrected",
+      "payload": {
+        "submissionId": "synthetic_clip_a",
+        "platform": "YOUTUBE"
+      }
+    }
+  ],
+  "measurementFixtures": {
+    "synthetic_clip_a": {
+      "claimedPeriodViews": 150,
+      "providerPeriodViews": 100,
+      "correctedPeriodViews": 150,
+      "snapshots": [
+        {
+          "submissionId": "synthetic_clip_a",
+          "metricName": "views",
+          "metricValue": "1000",
+          "observedAt": "2026-02-01T00:00:00Z",
+          "metricDefinitionVersion": "views-v1",
+          "providerSource": "manual",
+          "verificationSource": "MANUAL",
+          "retrievalStatus": "OK",
+          "rawEvidenceRef": "synthetic_snapshot_0"
+        },
+        {
+          "submissionId": "synthetic_clip_a",
+          "metricName": "views",
+          "metricValue": "1090",
+          "observedAt": "2026-02-01T01:00:00Z",
+          "metricDefinitionVersion": "views-v1",
+          "providerSource": "manual",
+          "verificationSource": "MANUAL",
+          "retrievalStatus": "OK",
+          "rawEvidenceRef": "synthetic_snapshot_1"
+        },
+        {
+          "submissionId": "synthetic_clip_a",
+          "metricName": "views",
+          "metricValue": "1195",
+          "observedAt": "2026-02-01T02:00:00Z",
+          "metricDefinitionVersion": "views-v1",
+          "providerSource": "manual",
+          "verificationSource": "MANUAL",
+          "retrievalStatus": "OK",
+          "rawEvidenceRef": "synthetic_snapshot_2"
+        },
+        {
+          "submissionId": "synthetic_clip_a",
+          "metricName": "views",
+          "metricValue": "1290",
+          "observedAt": "2026-02-01T03:00:00Z",
+          "metricDefinitionVersion": "views-v1",
+          "providerSource": "manual",
+          "verificationSource": "MANUAL",
+          "retrievalStatus": "OK",
+          "rawEvidenceRef": "synthetic_snapshot_3"
+        },
+        {
+          "submissionId": "synthetic_clip_a",
+          "metricName": "views",
+          "metricValue": "1400",
+          "observedAt": "2026-02-01T04:00:00Z",
+          "metricDefinitionVersion": "views-v1",
+          "providerSource": "manual",
+          "verificationSource": "MANUAL",
+          "retrievalStatus": "OK",
+          "rawEvidenceRef": "synthetic_snapshot_4"
+        },
+        {
+          "submissionId": "synthetic_clip_a",
+          "metricName": "views",
+          "metricValue": "1500",
+          "observedAt": "2026-02-01T05:00:00Z",
+          "metricDefinitionVersion": "views-v1",
+          "providerSource": "manual",
+          "verificationSource": "MANUAL",
+          "retrievalStatus": "OK",
+          "rawEvidenceRef": "synthetic_snapshot_5"
+        },
+        {
+          "submissionId": "synthetic_clip_a",
+          "metricName": "views",
+          "metricValue": "2300",
+          "observedAt": "2026-02-01T06:00:00Z",
+          "metricDefinitionVersion": "views-v1",
+          "providerSource": "manual",
+          "verificationSource": "MANUAL",
+          "retrievalStatus": "OK",
+          "rawEvidenceRef": "synthetic_snapshot_6"
+        }
+      ]
+    },
+    "synthetic_clip_b": {
+      "claimedPeriodViews": 100,
+      "providerPeriodViews": null,
+      "snapshots": [
+        {
+          "submissionId": "synthetic_clip_b",
+          "metricName": "views",
+          "metricValue": "1000",
+          "observedAt": "2026-02-01T00:00:00Z",
+          "metricDefinitionVersion": "views-v1",
+          "providerSource": "manual",
+          "verificationSource": "MANUAL",
+          "retrievalStatus": "OK",
+          "rawEvidenceRef": "synthetic_snapshot_0"
+        },
+        {
+          "submissionId": "synthetic_clip_b",
+          "metricName": "views",
+          "metricValue": "1090",
+          "observedAt": "2026-02-01T01:00:00Z",
+          "metricDefinitionVersion": "views-v1",
+          "providerSource": "manual",
+          "verificationSource": "MANUAL",
+          "retrievalStatus": "OK",
+          "rawEvidenceRef": "synthetic_snapshot_1"
+        },
+        {
+          "submissionId": "synthetic_clip_b",
+          "metricName": "views",
+          "metricValue": "1195",
+          "observedAt": "2026-02-01T02:00:00Z",
+          "metricDefinitionVersion": "views-v1",
+          "providerSource": "manual",
+          "verificationSource": "MANUAL",
+          "retrievalStatus": "OK",
+          "rawEvidenceRef": "synthetic_snapshot_2"
+        },
+        {
+          "submissionId": "synthetic_clip_b",
+          "metricName": "views",
+          "metricValue": "1290",
+          "observedAt": "2026-02-01T03:00:00Z",
+          "metricDefinitionVersion": "views-v1",
+          "providerSource": "manual",
+          "verificationSource": "MANUAL",
+          "retrievalStatus": "OK",
+          "rawEvidenceRef": "synthetic_snapshot_3"
+        },
+        {
+          "submissionId": "synthetic_clip_b",
+          "metricName": "views",
+          "metricValue": "1400",
+          "observedAt": "2026-02-01T04:00:00Z",
+          "metricDefinitionVersion": "views-v1",
+          "providerSource": "manual",
+          "verificationSource": "MANUAL",
+          "retrievalStatus": "OK",
+          "rawEvidenceRef": "synthetic_snapshot_4"
+        },
+        {
+          "submissionId": "synthetic_clip_b",
+          "metricName": "views",
+          "metricValue": "1500",
+          "observedAt": "2026-02-01T05:00:00Z",
+          "metricDefinitionVersion": "views-v1",
+          "providerSource": "manual",
+          "verificationSource": "MANUAL",
+          "retrievalStatus": "OK",
+          "rawEvidenceRef": "synthetic_snapshot_5"
+        },
+        {
+          "submissionId": "synthetic_clip_b",
+          "metricName": "views",
+          "metricValue": "1602",
+          "observedAt": "2026-02-01T06:00:00Z",
+          "metricDefinitionVersion": "views-v1",
+          "providerSource": "manual",
+          "verificationSource": "MANUAL",
+          "retrievalStatus": "OK",
+          "rawEvidenceRef": "synthetic_snapshot_6"
+        }
+      ]
+    }
+  }
+}
